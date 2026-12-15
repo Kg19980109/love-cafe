@@ -4130,17 +4130,17 @@ body.locked .sd {
   position: fixed !important;
   inset: 0 !important;
   z-index: 99999 !important;
-  background: rgba(42, 24, 32, 0.75) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+  background: rgba(24, 8, 16, 0.78) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: clamp(16px, 4vw, 36px) !important;
+  padding: clamp(12px, 3vw, 28px) !important;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease !important;
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s ease !important;
 }
 
 .food-modal-backdrop.open {
@@ -4152,75 +4152,70 @@ body.locked .sd {
 .food-modal-card {
   position: relative !important;
   width: 100% !important;
-  max-width: 760px !important;
-  max-height: 90vh !important;
+  max-width: 780px !important;
+  max-height: 88vh !important;
+  max-height: 88dvh !important;
   overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
   background: #ffffff !important;
-  border: 4px solid #2a1820 !important;
-  border-radius: 36px !important;
-  box-shadow: 
-    0 20px 0 #2a1820,
-    0 40px 80px rgba(255, 42, 109, 0.3) !important;
-  transform: scale(0.6) translateY(60px) rotate(-3deg);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  border: 3px solid #2a1820 !important;
+  border-radius: 28px !important;
+  box-shadow: 0 14px 0 #2a1820, 0 28px 60px rgba(24, 8, 16, 0.45) !important;
+  transform: translateY(28px) scale(0.94);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
   color: #2a1820 !important;
   scrollbar-width: thin !important;
 }
 
 .food-modal-backdrop.open .food-modal-card {
-  transform: scale(1) translateY(0) rotate(0deg) !important;
+  transform: translateY(0) scale(1) !important;
 }
 
 .food-modal-close {
-  position: absolute !important;
-  top: 18px !important;
-  right: 18px !important;
-  width: 40px !important;
-  height: 40px !important;
+  position: sticky !important;
+  float: right !important;
+  top: 12px !important;
+  margin: 12px 12px -48px 0 !important;
+  width: 38px !important;
+  height: 38px !important;
   border-radius: 50% !important;
   background: #ffd23f !important;
   border: 2.5px solid #2a1820 !important;
   color: #2a1820 !important;
-  font-size: 20px !important;
+  font-size: 17px !important;
   font-weight: 900 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  z-index: 10 !important;
-  box-shadow: 0 4px 0 #2a1820 !important;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  z-index: 25 !important;
+  box-shadow: 0 3px 0 #2a1820 !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
 }
 
 .food-modal-close:hover {
   background: #ff2a6d !important;
   color: #ffffff !important;
-  transform: rotate(90deg) scale(1.15) !important;
+  transform: scale(1.08) !important;
 }
 
 .food-modal-grid {
   display: grid !important;
-  grid-template-columns: 1fr 1.15fr !important;
-  gap: 28px !important;
-  padding: 32px !important;
-  align-items: center !important;
-}
-
-@media (max-width: 720px) {
-  .food-modal-grid {
-    grid-template-columns: 1fr !important;
-    padding: 24px 20px 28px !important;
-    gap: 18px !important;
-  }
+  grid-template-columns: 0.92fr 1.18fr !important;
+  gap: 24px !important;
+  padding: 24px !important;
+  align-items: stretch !important;
+  clear: both !important;
 }
 
 .food-modal-visual {
   position: relative !important;
-  border-radius: 26px !important;
+  border-radius: 20px !important;
   overflow: hidden !important;
-  border: 3px solid #2a1820 !important;
-  box-shadow: 0 8px 0 #2a1820 !important;
-  aspect-ratio: 1 !important;
+  border: 2.5px solid #2a1820 !important;
+  box-shadow: 0 6px 0 #2a1820 !important;
+  min-height: 260px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -4235,7 +4230,7 @@ body.locked .sd {
 }
 
 .food-modal-visual:hover img {
-  transform: scale(1.05) !important;
+  transform: scale(1.04) !important;
 }
 
 .food-modal-badge {
@@ -4245,9 +4240,9 @@ body.locked .sd {
   background: #ffd23f !important;
   color: #2a1820 !important;
   font-family: var(--disp) !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 900 !important;
-  padding: 4px 12px !important;
+  padding: 5px 12px !important;
   border-radius: 999px !important;
   border: 2px solid #2a1820 !important;
   box-shadow: 0 3px 0 #2a1820 !important;
@@ -4257,49 +4252,86 @@ body.locked .sd {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
+  gap: 10px !important;
 }
 
 .food-modal-category {
   font-family: var(--disp) !important;
   font-size: 11px !important;
   font-weight: 800 !important;
-  letter-spacing: 0.12em !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
   color: #e6195a !important;
-  margin-bottom: 4px !important;
+  background: #fff0f5 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(230, 25, 90, 0.28) !important;
 }
 
 .food-modal-title {
   font-family: var(--disp) !important;
-  font-size: clamp(24px, 3.2vw, 34px) !important;
+  font-size: clamp(22px, 2.8vw, 30px) !important;
   font-weight: 900 !important;
   line-height: 1.12 !important;
-  color: #2a1820 !important;
-  margin: 0 0 10px !important;
+  color: #1f0c16 !important;
+  margin: 0 !important;
 }
 
 .food-modal-desc {
   font-size: 13.5px !important;
   line-height: 1.5 !important;
-  color: #612f42 !important;
-  margin: 0 0 16px !important;
+  color: #4f2c3c !important;
+  margin: 0 !important;
+}
+
+.food-modal-vip-strip {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 9px 13px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #240c18 0%, #3d1228 100%) !important;
+  border: 2px solid #ffd23f !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-sizing: border-box !important;
+}
+
+.food-modal-vip-strip b {
+  color: #ffd23f !important;
+  font-family: var(--disp) !important;
+  letter-spacing: 0.03em !important;
+}
+
+.food-modal-vip-code {
+  background: #ffd23f !important;
+  color: #1f0c16 !important;
+  padding: 3px 9px !important;
+  border-radius: 8px !important;
+  font-family: var(--disp) !important;
+  font-weight: 900 !important;
+  font-size: 11px !important;
+  flex-shrink: 0 !important;
 }
 
 .food-modal-section {
   width: 100% !important;
-  margin-bottom: 14px !important;
-  padding-bottom: 12px !important;
-  border-bottom: 2px dashed rgba(255, 42, 109, 0.2) !important;
+  margin: 0 !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1.5px dashed rgba(230, 25, 90, 0.22) !important;
 }
 
 .food-modal-section h4 {
   font-family: var(--disp) !important;
-  font-size: 12px !important;
+  font-size: 11px !important;
   font-weight: 800 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   color: #e6195a !important;
-  margin: 0 0 8px !important;
+  margin: 0 0 6px !important;
 }
 
 .food-modal-ingredients {
@@ -4312,41 +4344,45 @@ body.locked .sd {
   font-family: var(--disp) !important;
   font-size: 11px !important;
   font-weight: 800 !important;
-  background: #fff0f5 !important;
-  border: 1.5px solid #ff2a6d !important;
+  background: #fff5f8 !important;
+  border: 1.5px solid rgba(230, 25, 90, 0.4) !important;
   color: #2a1820 !important;
-  padding: 3px 10px !important;
+  padding: 3px 9px !important;
   border-radius: 999px !important;
 }
 
 .food-modal-pairing {
-  font-size: 13px !important;
+  font-size: 12.5px !important;
   line-height: 1.4 !important;
-  color: #c42352 !important;
+  color: #b81643 !important;
   margin: 0 !important;
   font-weight: 700 !important;
 }
 
 .food-modal-meta-row {
-  display: flex !important;
-  align-items: center !important;
-  gap: 16px !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
   width: 100% !important;
-  margin-bottom: 18px !important;
+  padding: 8px 10px !important;
+  border-radius: 14px !important;
+  background: #fff5f8 !important;
+  border: 1.5px solid rgba(42, 24, 32, 0.14) !important;
+  box-sizing: border-box !important;
 }
 
 .food-meta-item small {
   display: block !important;
-  font-size: 9.5px !important;
-  letter-spacing: 0.1em !important;
-  color: #8c4c62 !important;
+  font-size: 9px !important;
+  letter-spacing: 0.08em !important;
+  color: #7a4256 !important;
   font-weight: 800 !important;
 }
 
 .food-meta-item b {
   font-family: var(--disp) !important;
-  font-size: 13px !important;
-  color: #2a1820 !important;
+  font-size: 12px !important;
+  color: #1f0c16 !important;
   font-weight: 900 !important;
 }
 
@@ -4354,35 +4390,39 @@ body.locked .sd {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
-  gap: 12px !important;
+  gap: 10px !important;
   width: 100% !important;
+  margin-top: 2px !important;
 }
 
 .food-modal-add-btn {
+  flex: 1 1 180px !important;
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: center !important;
   gap: 8px !important;
   background: linear-gradient(135deg, #ff2a6d 0%, #e6195a 100%) !important;
   color: #ffffff !important;
   font-family: var(--disp) !important;
-  font-size: 13px !important;
+  font-size: 13.5px !important;
   font-weight: 900 !important;
-  padding: 10px 22px !important;
+  padding: 12px 20px !important;
   border-radius: 999px !important;
   border: 2.5px solid #2a1820 !important;
   cursor: pointer !important;
   box-shadow: 0 4px 0 #2a1820 !important;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
 }
 
 .food-modal-add-btn:hover {
-  transform: translateY(-2px) scale(1.04) !important;
+  transform: translateY(-2px) !important;
   box-shadow: 0 6px 0 #2a1820 !important;
 }
 
 .food-modal-app-btn {
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: center !important;
   gap: 6px !important;
   background: #ffffff !important;
   border: 2.5px solid #2a1820 !important;
@@ -4390,16 +4430,69 @@ body.locked .sd {
   font-family: var(--disp) !important;
   font-size: 13px !important;
   font-weight: 900 !important;
-  padding: 10px 20px !important;
+  padding: 12px 18px !important;
   border-radius: 999px !important;
   text-decoration: none !important;
   box-shadow: 0 4px 0 #2a1820 !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
 }
 
 .food-modal-app-btn:hover {
   background: #fff0f5 !important;
   transform: translateY(-2px) !important;
+}
+
+@media (max-width: 720px) {
+  .food-modal-backdrop {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  .food-modal-card {
+    max-width: 100% !important;
+    max-height: 90vh !important;
+    max-height: 90dvh !important;
+    border-radius: 26px 26px 0 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: 0 -10px 40px rgba(24, 8, 16, 0.4) !important;
+    transform: translateY(100%);
+  }
+  .food-modal-backdrop.open .food-modal-card {
+    transform: translateY(0) !important;
+  }
+  .food-modal-close {
+    top: 10px !important;
+    margin: 10px 12px -44px 0 !important;
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 15px !important;
+  }
+  .food-modal-grid {
+    grid-template-columns: 1fr !important;
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 14px !important;
+  }
+  .food-modal-visual {
+    min-height: 0 !important;
+    height: 185px !important;
+    aspect-ratio: auto !important;
+    border-radius: 16px !important;
+  }
+  .food-modal-title {
+    font-size: 21px !important;
+  }
+  .food-modal-desc {
+    font-size: 12.5px !important;
+  }
+  .food-modal-cta-row {
+    position: sticky !important;
+    bottom: 0 !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    padding: 10px 0 4px !important;
+    z-index: 15 !important;
+  }
+  .food-modal-app-btn {
+    flex: 1 1 auto !important;
+  }
 }
 
 /* Floating Funky Pink Toast */
@@ -15583,7 +15676,7 @@ html {
 
   <!-- Funky Retro-Pop Cinema Food Detail Modal (#foodDetailModal) -->
   <div class="food-modal-backdrop" id="foodModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="food-modal-card" id="foodModalCard">
+    <div class="food-modal-card" id="foodModalCard" data-lenis-prevent>
       <button type="button" class="food-modal-close" id="foodModalClose" aria-label="Close food details">✕</button>
       <div class="food-modal-grid">
         <div class="food-modal-visual">
@@ -15594,6 +15687,11 @@ html {
           <div class="food-modal-category" id="foodModalCategory">GOURMET GRILL</div>
           <h3 class="food-modal-title" id="foodModalTitle">Brioche Smash Burger</h3>
           <p class="food-modal-desc" id="foodModalDesc">Juicy double-layer brioche smash burger with sizzling beef, caramelized onions and melted sharp cheddar.</p>
+
+          <div class="food-modal-vip-strip">
+            <span>🎁 <b>₹100 OFF</b> 1st Seat Order + 2X CinePoints</span>
+            <span class="food-modal-vip-code">POPCORN100</span>
+          </div>
           
           <div class="food-modal-section">
             <h4>✦ Key Fresh Ingredients</h4>
@@ -19010,6 +19108,12 @@ let lastRenderedS = -999;
       }
     });
   }
+
+  document.querySelectorAll('.food-modal-app-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      closeFoodModal();
+    });
+  });
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modalBackdrop && modalBackdrop.classList.contains('open')) {
