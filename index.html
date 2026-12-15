@@ -14583,6 +14583,373 @@ html {
   }
 }
 
+/* Paint/Layout Containment for Lower Sections (#cinemas onward) */
+#cinemas, #reviews, #rewards, #partners, #why-us, #faq, #get {
+  contain: layout style;
+}
+
+/* ==========================================================================
+   PREMIUM SECTION REVEAL TRANSITIONS (GPU-ONLY, ZERO SCROLL LAG)
+   ========================================================================== */
+.sec-reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.988);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.sec-reveal.sec-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sec-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ==========================================================================
+   REDESIGNED #app SECTION: PLAY STORE 3-SCREEN PREVIEW GALLERY
+   ========================================================================== */
+#app.app-showcase-section {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: clamp(52px, 6.5vw, 88px) clamp(16px, 4vw, 48px) !important;
+  background: linear-gradient(175deg, #fff5f8 0%, #ffe5ee 55%, #ffd6e4 100%) !important;
+  box-shadow: none !important;
+  border-top: 2.5px solid #2a1820 !important;
+  border-bottom: 2.5px solid #2a1820 !important;
+  overflow: visible !important;
+}
+
+#app .app-sticky-wrapper {
+  position: relative !important;
+  top: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+#app .app-section-inner {
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+}
+
+.ps-app-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 12px !important;
+  margin-bottom: 26px !important;
+}
+
+#app .app-wow-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  border: 2px solid #2a1820 !important;
+  box-shadow: 0 3px 0 #2a1820 !important;
+  font-family: var(--disp) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  color: #2a1820 !important;
+}
+
+#app .app-live-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #10b981 !important;
+  display: inline-block !important;
+}
+
+#app .app-title-head {
+  font-size: clamp(30px, 4.2vw, 48px) !important;
+  line-height: 1.06 !important;
+  margin: 0 !important;
+  color: #1f0c16 !important;
+}
+
+#app .app-subtitle-desc {
+  font-size: clamp(14.5px, 1.3vw, 17px) !important;
+  line-height: 1.5 !important;
+  color: #4a2a38 !important;
+  margin: 0 !important;
+  max-width: 580px !important;
+}
+
+/* Lucrative VIP Offer Strip */
+#app .app-lucrative-coupon-card {
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 4px auto 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 13px 18px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, #240c18 0%, #3d1228 60%, #240c18 100%) !important;
+  border: 2.5px solid #ffd23f !important;
+  box-shadow: 0 8px 22px rgba(36, 12, 24, 0.2), 0 4px 0 #1a0711 !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  transition: transform 0.18s ease !important;
+}
+
+#app .app-lucrative-coupon-card:hover {
+  transform: translateY(-2px) !important;
+}
+
+#app .alcc-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+#app .alcc-gift-icon {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 210, 63, 0.16) !important;
+  border: 1.5px solid rgba(255, 210, 63, 0.5) !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 22px !important;
+  flex-shrink: 0 !important;
+}
+
+#app .alcc-details {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+}
+
+#app .alcc-tag-head {
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  color: #ffd23f !important;
+}
+
+#app .alcc-val {
+  font-family: var(--disp) !important;
+  font-size: clamp(17px, 1.8vw, 21px) !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+}
+
+#app .alcc-details > span {
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+#app .alcc-details em {
+  font-style: normal !important;
+  color: #ffd23f !important;
+  font-weight: 700 !important;
+}
+
+#app .alcc-right {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 3px !important;
+  flex-shrink: 0 !important;
+}
+
+#app .alcc-code-pill {
+  padding: 7px 13px !important;
+  border-radius: 10px !important;
+  background: #ffd23f !important;
+  color: #1f0c16 !important;
+  border: 2px solid #ffffff !important;
+  font-family: var(--disp) !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+#app .alcc-code-pill.copied {
+  background: #10b981 !important;
+  color: #ffffff !important;
+}
+
+#app .alcc-tap-tip {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: #ffd23f !important;
+}
+
+/* Play Store 3-Screen Preview Gallery */
+.ps-app-gallery {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  max-width: 960px !important;
+  margin: 0 auto 26px !important;
+  align-items: stretch !important;
+}
+
+.ps-shot-card {
+  display: flex !important;
+  flex-direction: column !important;
+  background: #1a0b13 !important;
+  border: 3px solid #2a1820 !important;
+  border-radius: 26px !important;
+  padding: 12px 12px 14px !important;
+  box-shadow: 0 10px 0 #2a1820, 0 20px 36px rgba(42, 24, 32, 0.18) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+  color: #ffffff !important;
+}
+
+.ps-shot-card:nth-child(2) {
+  transform: translateY(-8px);
+}
+
+.ps-shot-card:hover {
+  transform: translateY(-12px) scale(1.015) !important;
+  box-shadow: 0 14px 0 #2a1820, 0 26px 46px rgba(230, 25, 90, 0.28) !important;
+}
+
+.ps-shot-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 2px 4px 10px !important;
+}
+
+.ps-shot-step {
+  font-family: var(--disp) !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.06em !important;
+  color: #ffd23f !important;
+  text-transform: uppercase !important;
+}
+
+.ps-shot-tag {
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 42, 109, 0.24) !important;
+  border: 1px solid rgba(255, 42, 109, 0.55) !important;
+  color: #ffd8e6 !important;
+}
+
+.ps-shot-frame {
+  position: relative !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 2px solid rgba(255, 255, 255, 0.16) !important;
+  background: #0d060a !important;
+  aspect-ratio: 9 / 17.5 !important;
+}
+
+.ps-shot-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  display: block !important;
+}
+
+.ps-shot-caption {
+  padding: 10px 4px 2px !important;
+  text-align: center !important;
+}
+
+.ps-shot-caption b {
+  display: block !important;
+  font-family: var(--disp) !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+
+.ps-shot-caption span {
+  display: block !important;
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  margin-top: 2px !important;
+}
+
+.ps-swipe-hint {
+  display: none !important;
+}
+
+.ps-app-cta-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+#app .app-stores-row {
+  display: flex !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+
+@media (max-width: 820px) {
+  #app.app-showcase-section {
+    padding: 46px 0 52px !important;
+  }
+  .ps-app-header {
+    padding: 0 16px !important;
+    margin-bottom: 18px !important;
+  }
+  #app .app-lucrative-coupon-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 13px 15px !important;
+  }
+  #app .alcc-right {
+    width: 100% !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .ps-app-gallery {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 14px !important;
+    padding: 10px 18px 18px !important;
+    margin: 0 0 8px !important;
+    scrollbar-width: none !important;
+  }
+  .ps-app-gallery::-webkit-scrollbar {
+    display: none !important;
+  }
+  .ps-shot-card {
+    flex: 0 0 68vw !important;
+    max-width: 248px !important;
+    scroll-snap-align: center !important;
+  }
+  .ps-shot-card:nth-child(2) {
+    transform: none !important;
+  }
+  .ps-swipe-hint {
+    display: block !important;
+    text-align: center !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    color: #b81643 !important;
+    margin-bottom: 14px !important;
+  }
+  .ps-app-cta-wrap {
+    padding: 0 16px !important;
+  }
+}
+
 </style></head><body class="locked">
 <!-- Cartoony Retro Cinema Scroll Progress Bar & Mascot -->
 <div class="retro-scroll-progress-wrap" id="retroScrollProgressWrap" aria-hidden="true">
@@ -15831,231 +16198,108 @@ html {
      3. #how: "From your screen to your seat."
      ========================================================================== -->
 
-<!-- 1. SECTION: APP SHOWCASE (#app) — YOUR NEXT MOVIE NIGHT DESERVES THIS -->
-<section class="sec app-showcase-section" id="app" aria-label="Your Next Movie Night Deserves This">
-  <!-- Theatrical Cinema Projector Light Beam with Floating Particles -->
-  <div class="app-projector-beam" aria-hidden="true">
-    <span class="beam-mote mote-1">✦</span>
-    <span class="beam-mote mote-2">✨</span>
-    <span class="beam-mote mote-3">★</span>
-  </div>
-
-  <!-- Glowing Ambient Spotlight -->
-  <div class="app-ambient-spotlight" aria-hidden="true"></div>
-
-  <!-- Floating Graphical Cinema Decor -->
-  <div class="app-floating-decor app-decor-popcorn" aria-hidden="true">🍿</div>
-  <div class="app-floating-decor app-decor-burger" aria-hidden="true">🍔</div>
-  <div class="app-floating-decor app-decor-drink" aria-hidden="true">🥤</div>
-  <div class="app-floating-decor app-decor-ticket" aria-hidden="true">🎟️</div>
-  <span class="app-spark-item" style="top:15%; left:30%; font-size:22px;" aria-hidden="true">✦</span>
-  <span class="app-spark-item" style="top:75%; left:45%; font-size:18px; animation-delay:-1.2s;" aria-hidden="true">✨</span>
-  <span class="app-spark-item" style="top:22%; right:30%; font-size:24px; animation-delay:-0.8s;" aria-hidden="true">★</span>
-
+<!-- 1. SECTION: APP SHOWCASE (#app) — PLAY STORE 3-SCREEN PREVIEW -->
+<section class="sec app-showcase-section sec-reveal" id="app" aria-label="Your Next Movie Night Deserves This">
   <div class="app-sticky-wrapper">
-    <!-- Retro Cinema Marquee Ticker Tape -->
-    <div class="app-marquee-wrapper" aria-hidden="true">
-      <div class="app-marquee-track">
-        <div class="app-marquee-content">
-          <span>🍿 100% RECLINER HAPPINESS</span>
-          <span class="am-star">★</span>
-          <span>ZERO QUEUE INTERVALS</span>
-          <span class="am-star">★</span>
-          <span>SILENT SEAT DELIVERY IN ~10 MINS</span>
-          <span class="am-star">★</span>
-          <span>CHEF-CRAFTED ARTISAN SNACKS</span>
-          <span class="am-star">★</span>
-          <span>4.9★ RATED CINEMA APP</span>
-          <span class="am-star">★</span>
-          <span>50+ PVR, INOX &amp; CINEPOLIS SCREENS</span>
-          <span class="am-star">★</span>
-        </div>
-        <div class="app-marquee-content" aria-hidden="true">
-          <span>🍿 100% RECLINER HAPPINESS</span>
-          <span class="am-star">★</span>
-          <span>ZERO QUEUE INTERVALS</span>
-          <span class="am-star">★</span>
-          <span>SILENT SEAT DELIVERY IN ~10 MINS</span>
-          <span class="am-star">★</span>
-          <span>CHEF-CRAFTED ARTISAN SNACKS</span>
-          <span class="am-star">★</span>
-          <span>4.9★ RATED CINEMA APP</span>
-          <span class="am-star">★</span>
-          <span>50+ PVR, INOX &amp; CINEPOLIS SCREENS</span>
-          <span class="am-star">★</span>
-        </div>
-      </div>
-    </div>
-
     <div class="app-section-inner">
-      <div class="app-main-grid">
-        
-        <!-- Left Column: Copy, Lucrative Voucher, Interactive Step Navigation & Store Badges -->
-        <div class="app-text-col">
-          <div class="app-wow-tag">
-            <img src="assets/love_logo_vibrant.png" alt="LOVE CAFE" style="height:15px; width:auto; vertical-align:middle;">
-            <span>YOUR NEXT MOVIE NIGHT DESERVES THIS</span>
-            <span class="app-live-beacon"><span class="app-live-dot"></span> LIVE IN-SEAT</span>
-          </div>
 
-          <h2 class="app-title-head">
-            Your Next Movie Night<br>
-            <span class="coral-gradient-text">Deserves This.</span>
-          </h2>
-
-          <p class="app-subtitle-desc">
-            Skip 50-person interval queues. Scan your cinema recliner QR code, browse gourmet burgers &amp; piping hot popcorn, and enjoy silent in-seat delivery in ~10 minutes.
-          </p>
-
-          <!-- Holographic Golden VIP Coupon Pass Ticket -->
-          <div class="app-lucrative-coupon-card" id="appCouponVoucher" role="button" tabindex="0" title="Tap to copy coupon code">
-            <div class="alcc-notch notch-left" aria-hidden="true"></div>
-            <div class="alcc-notch notch-right" aria-hidden="true"></div>
-            <div class="alcc-left">
-              <div class="alcc-gift-icon">
-                <span class="gift-emoji">🎁</span>
-              </div>
-              <div class="alcc-details">
-                <div class="alcc-tag-head">
-                  <span>★</span> VIP CINEMA WELCOME PASS
-                </div>
-                <b class="alcc-val">₹100 Instant Discount</b>
-                <span>Use on 1st in-seat order · <em>+ 2X CinePoints</em></span>
-              </div>
-            </div>
-            <div class="alcc-right">
-              <div class="alcc-code-pill" id="appCouponCodeBtn">
-                <span>CODE:</span> <b>POPCORN100</b>
-              </div>
-              <span class="alcc-tap-tip" id="appCouponTip">Tap to Copy ✨</span>
-            </div>
-          </div>
-
-          <!-- Step Progress Cards that update on scroll -->
-          <div class="app-step-nav-cards">
-            <!-- Timeline vertical connector -->
-            <div class="app-step-timeline-bar" aria-hidden="true">
-              <div class="app-step-timeline-fill" id="appStepTimelineFill"></div>
-            </div>
-
-            <div class="app-step-card active" data-step="0" role="button" tabindex="0" aria-label="Step 1: Seat QR &amp; Explore">
-              <div class="step-num-badge">
-                <span>📱</span>
-                <span class="step-active-pulse" aria-hidden="true"></span>
-              </div>
-              <div class="step-info-box">
-                <b>01. Seat QR &amp; Instant Sync</b>
-                <span>Scan recliner tag at PVR, INOX &amp; Cinepolis</span>
-                <div class="step-mini-bar"><div class="smb-fill"></div></div>
-              </div>
-              <span class="step-pill-tag">Instant Sync</span>
-            </div>
-
-            <div class="app-step-card" data-step="1" role="button" tabindex="0" aria-label="Step 2: Chef-Crafted Menu">
-              <div class="step-num-badge">
-                <span>🍿</span>
-                <span class="step-active-pulse" aria-hidden="true"></span>
-              </div>
-              <div class="step-info-box">
-                <b>02. Chef-Crafted Gourmet Feast</b>
-                <span>Artisan smash burgers, pizza, boba &amp; combos</span>
-                <div class="step-mini-bar"><div class="smb-fill"></div></div>
-              </div>
-              <span class="step-pill-tag">4.9★ Menu</span>
-            </div>
-
-            <div class="app-step-card" data-step="2" role="button" tabindex="0" aria-label="Step 3: 1-Tap In-Seat Drop">
-              <div class="step-num-badge">
-                <span>🚀</span>
-                <span class="step-active-pulse" aria-hidden="true"></span>
-              </div>
-              <div class="step-info-box">
-                <b>03. 1-Tap Silent In-Seat Drop</b>
-                <span>Delivered to your recliner in ~10 mins flat</span>
-                <div class="step-mini-bar"><div class="smb-fill"></div></div>
-              </div>
-              <span class="step-pill-tag">~9.8m Speed</span>
-            </div>
-          </div>
-
-          <!-- Official Store Download Buttons -->
-          <div class="app-stores-row">
-            <a class="fin-store-btn" href="https://play.google.com/store/apps/details?id=in.org.lovecafe.customer" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3.6 2.2 13.5 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1z" fill="#00d1ff"/><path d="M17 8.5 13.5 12 17 15.5l3.9-2.2c1-.6 1-2 0-2.6z" fill="#ffc400"/><path d="M3.6 2.2 13.5 12 17 8.5z" fill="#00e676"/><path d="M3.6 21.8 13.5 12 17 15.5z" fill="#ff3d57"/></svg>
-              <div class="fin-store-text"><small>GET IT ON</small><strong>Google Play</strong></div>
-              <span class="fin-store-badge">4.9 ★</span>
-            </a>
-            <a class="fin-store-btn" href="https://apps.apple.com/us/app/love-cafe/id6795100801" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>
-              <div class="fin-store-text"><small>Download on</small><strong>App Store</strong></div>
-              <span class="fin-store-badge">Free</span>
-            </a>
-          </div>
+      <!-- Clean Header + Lucrative VIP Pass -->
+      <div class="ps-app-header">
+        <div class="app-wow-tag">
+          <span class="app-live-dot" aria-hidden="true"></span>
+          <span>LIVE IN-SEAT CINEMA APP · 4.9★ RATED</span>
         </div>
 
-        <!-- Right Column: 3D Cinema Stage & Realistic iPhone Frame with Floating Badges -->
-        <div class="app-graphic-col">
-          <!-- Orbiting Neon Stage Portal -->
-          <div class="app-stage-portal" aria-hidden="true">
-            <div class="app-neon-ring ring-outer"></div>
-            <div class="app-neon-ring ring-inner"></div>
-            <div class="app-stage-glow"></div>
-          </div>
+        <h2 class="app-title-head">
+          Your Next Movie Night <span class="coral-gradient-text">Deserves This.</span>
+        </h2>
 
-          <!-- Floating Graphic 1: Live In-Seat Order Tracking (Top-Right) -->
-          <div class="app-floating-badge-order">
-            <div class="fbo-header">
-              <span class="fbo-icon">🍿</span>
-              <div class="fbo-info">
-                <span class="fbo-title">Order #4892 · In-Transit</span>
-                <span class="fbo-seat">Seat F-12 · Screen 2 · ETA <b>~3m 45s</b> ⚡</span>
-              </div>
-              <div class="fbo-radar-box">
-                <span class="fbo-radar-ping"></span>
-                <span class="fbo-live-dot"></span>
-              </div>
-            </div>
-            <div class="fbo-delivery-track">
-              <div class="fbo-track-fill"></div>
-              <span class="fbo-runner">🛵</span>
+        <p class="app-subtitle-desc">
+          Skip interval queues. Scan your seat QR, pick chef-crafted snacks, and get silent delivery straight to your recliner in ~10 mins.
+        </p>
+
+        <!-- Lucrative VIP Pass Card -->
+        <div class="app-lucrative-coupon-card" id="appCouponVoucher" role="button" tabindex="0" title="Tap to copy coupon code">
+          <div class="alcc-left">
+            <div class="alcc-gift-icon" aria-hidden="true">🎁</div>
+            <div class="alcc-details">
+              <div class="alcc-tag-head">★ VIP CINEMA WELCOME PASS</div>
+              <b class="alcc-val">₹100 Instant Discount</b>
+              <span>Use on 1st seat order · <em>+ 2X CinePoints</em></span>
             </div>
           </div>
-
-          <!-- Floating Graphic 2: VIP Discount Claimed Pill (Left) -->
-          <div class="app-floating-badge-offer">
-            <span class="fbo-sparkle-star">★</span>
-            <span style="font-size:20px;">🎁</span>
-            <div class="fbo-offer-text">
-              <b>₹100 APPLIED</b>
-              <small>POPCORN100 · 2X POINTS</small>
+          <div class="alcc-right">
+            <div class="alcc-code-pill" id="appCouponCodeBtn">
+              <span>CODE:</span> <b>POPCORN100</b>
             </div>
-            <span class="fbo-claimed">✓</span>
-          </div>
-
-          <!-- Realistic iPhone Frame with Specular Glare & 3D Tilt -->
-          <div class="app-iphone-frame" id="appIphoneFrame">
-            <div class="app-dynamic-island">
-              <span class="island-camera"></span>
-            </div>
-            <div class="app-iphone-screen">
-              <div class="app-phone-specular-glare" aria-hidden="true"></div>
-              <div class="app-screen-layer active" data-screen="0">
-                <img src="assets/app_screen_home.png" alt="Love Cafe Home Screen - Seat Sync" loading="lazy">
-              </div>
-              <div class="app-screen-layer" data-screen="1">
-                <img src="assets/app_screen_menu.png" alt="Love Cafe Gourmet Cinema Menu" loading="lazy">
-              </div>
-              <div class="app-screen-layer" data-screen="2">
-                <img src="assets/app_screen_cart.png" alt="Love Cafe 1-Tap Checkout" loading="lazy">
-              </div>
-            </div>
-            <div class="app-phone-floating-pill" id="appPhoneFloatingPill">
-              <span class="app-pill-emoji">🍿</span> <span id="appPillText">Step 1: <b>Scan Seat QR &amp; Browse</b></span>
-            </div>
+            <span class="alcc-tap-tip" id="appCouponTip">Tap to Copy ✨</span>
           </div>
         </div>
-
       </div>
+
+      <!-- Play Store Style 3-Screen Preview Strip (All 3 Images Visible) -->
+      <div class="ps-app-gallery" role="region" aria-label="Love Cafe App Screenshots">
+        <article class="ps-shot-card">
+          <div class="ps-shot-head">
+            <span class="ps-shot-step">01 · Seat QR Sync</span>
+            <span class="ps-shot-tag">Instant</span>
+          </div>
+          <div class="ps-shot-frame">
+            <img src="assets/app_screen_home.png" alt="Love Cafe Home Screen - Seat QR Sync" loading="lazy">
+          </div>
+          <div class="ps-shot-caption">
+            <b>Scan &amp; Sync Seat</b>
+            <span>Auto-detects screen &amp; recliner</span>
+          </div>
+        </article>
+
+        <article class="ps-shot-card">
+          <div class="ps-shot-head">
+            <span class="ps-shot-step">02 · Gourmet Menu</span>
+            <span class="ps-shot-tag">4.9★ Menu</span>
+          </div>
+          <div class="ps-shot-frame">
+            <img src="assets/app_screen_menu.png" alt="Love Cafe Gourmet Cinema Menu" loading="lazy">
+          </div>
+          <div class="ps-shot-caption">
+            <b>Pick Hot Snacks</b>
+            <span>Burgers, pizza, popcorn &amp; boba</span>
+          </div>
+        </article>
+
+        <article class="ps-shot-card">
+          <div class="ps-shot-head">
+            <span class="ps-shot-step">03 · 1-Tap Checkout</span>
+            <span class="ps-shot-tag">~10m Drop</span>
+          </div>
+          <div class="ps-shot-frame">
+            <img src="assets/app_screen_cart.png" alt="Love Cafe 1-Tap Checkout" loading="lazy">
+          </div>
+          <div class="ps-shot-caption">
+            <b>Silent Seat Delivery</b>
+            <span>Pay in 1 tap, delivered to seat</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="ps-swipe-hint">← Swipe to view all 3 app screens →</div>
+
+      <!-- Store Download CTA -->
+      <div class="ps-app-cta-wrap">
+        <div class="app-stores-row">
+          <a class="fin-store-btn" href="https://play.google.com/store/apps/details?id=in.org.lovecafe.customer" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3.6 2.2 13.5 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1z" fill="#00d1ff"/><path d="M17 8.5 13.5 12 17 15.5l3.9-2.2c1-.6 1-2 0-2.6z" fill="#ffc400"/><path d="M3.6 2.2 13.5 12 17 8.5z" fill="#00e676"/><path d="M3.6 21.8 13.5 12 17 15.5z" fill="#ff3d57"/></svg>
+            <div class="fin-store-text"><small>GET IT ON</small><strong>Google Play</strong></div>
+            <span class="fin-store-badge">4.9 ★</span>
+          </a>
+          <a class="fin-store-btn" href="https://apps.apple.com/us/app/love-cafe/id6795100801" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>
+            <div class="fin-store-text"><small>Download on</small><strong>App Store</strong></div>
+            <span class="fin-store-badge">Free</span>
+          </a>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -17729,18 +17973,11 @@ try {
       syncTouchLerp: 0.08,
       infinite: false,
       virtualScroll: function(data) {
-        // Check if user is past all animated sections
-        const app = document.getElementById('app');
-        const isPastAnimations = app && app.getBoundingClientRect().top <= 80;
-
-        // 1. Content Sections without animation (#app, #cinemas, #reviews, #rewards, #partners, #why-us, #faq, #get):
-        if (isPastAnimations) {
-          return true;
+        // Faster, snappier scroll from #cinemas ("Coming to a screen near you") downward
+        const cinemasEl = document.getElementById('cinemas');
+        if (cinemasEl && cinemasEl.getBoundingClientRect().top <= window.innerHeight * 0.65) {
+          data.deltaY *= 1.45;
         }
-
-        // 2. Sections with scrolling animation (#scene, #flavours, #ps, #story):
-        // Keep full speed without 0.85x slowdown
-        data.deltaY *= 1.0;
         return true;
       }
     });
@@ -18237,6 +18474,29 @@ parallaxPhones();
 // --------------------------------------------------------------------------
 // 5B. SHOWCASE SECTIONS SCROLL OBSERVER (SMOOTH SCROLLING ANIMATIONS)
 // --------------------------------------------------------------------------
+// Lightweight IntersectionObserver for premium section reveal transitions
+(function initSectionReveals() {
+  const targets = document.querySelectorAll('#app, #cinemas, #reviews, #rewards, #partners, #why-us, #faq, #get');
+  if (!targets.length) return;
+  if (typeof IntersectionObserver === 'undefined') {
+    targets.forEach(el => el.classList.add('sec-in'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('sec-in');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+  targets.forEach(el => {
+    el.classList.add('sec-reveal');
+    obs.observe(el);
+  });
+})();
+
 if (typeof IntersectionObserver !== 'undefined') {
   const showcaseObs = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
