@@ -5808,14 +5808,12 @@ body.locked .sd {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
-  width: 100% !important;
+  width: 0%;
   height: 3.5px !important;
   background: linear-gradient(90deg, #ff2a6d 0%, #ffd23f 50%, #ff758c 100%) !important;
   box-shadow: 0 0 14px rgba(255, 42, 109, 0.85), 0 0 4px #ffd23f !important;
   z-index: 10001 !important;
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
+  transition: width 0.1s ease-out !important;
 }
 
 /* ========================================================================== */
@@ -5840,6 +5838,8 @@ body.locked .sd {
   /* Soft candy blush pink pill capsule with solid dark outline and bottom 3D bevel */
   background: #fcccd6 !important;
   background: linear-gradient(180deg, #ffd8e2 0%, #fbc2ce 100%) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  backdrop-filter: blur(20px) !important;
   border: 2.5px solid #280816 !important;
   border-radius: 999px !important;
   box-shadow: 0 4.5px 0 #280816, 0 14px 28px rgba(40, 8, 22, 0.22) !important;
@@ -12490,6 +12490,7 @@ html {
   position: relative !important;
   border-radius: 0 4px 4px 0 !important;
   box-shadow: 0 0 10px rgba(255, 42, 109, 0.5) !important;
+  transition: width 0.08s linear !important;
 }
 
 .retro-scroll-mascot {
@@ -14487,15 +14488,6 @@ html {
     grid-template-columns: 1fr !important;
     gap: 22px !important;
   }
-}
-
-/* Lenis Smooth Scroll & Paint Containment */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: clip; }
-#cinemas, #reviews, #rewards, #partners, #why-us, #faq, #get {
-  contain: layout style;
 }
 
 </style></head><body class="locked">
@@ -17622,18 +17614,38 @@ const prog = el => {
   return clamp(-r.top / Math.max(1, r.height - innerHeight));
 };
 
-// Premium Silky Smooth Scrolling (Lenis v1.1.18 - Crisp 60/120fps Desktop Wheel + Native Touch Momentum)
+// Premium Silky Smooth Scrolling (Lenis v1.1.18 - Calibrated Hybrid Pacing: Slightly Slower For Animated Sections, 100% Normal For Content Sections)
 let lenis = null;
 try {
   if (typeof Lenis !== 'undefined' && !reduce) {
     lenis = new Lenis({
-      lerp: 0.1,
+      duration: 1.0, // Standard silky modern website duration
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      syncTouch: false,
-      infinite: false
+      wheelMultiplier: 1.0, // Standard 1:1 natural wheel travel for normal website scrolling
+      syncTouch: true, // Smooth touch for mobile
+      touchMultiplier: 1.0, // Standard 1:1 natural finger tracking on mobile
+      touchInertiaMultiplier: 12, // Natural, pleasant momentum glide on mobile
+      syncTouchLerp: 0.08,
+      infinite: false,
+      virtualScroll: function(data) {
+        // Check if user is past all animated sections
+        const app = document.getElementById('app');
+        const isPastAnimations = app && app.getBoundingClientRect().top <= 80;
+
+        // 1. Content Sections without animation (#app, #cinemas, #reviews, #rewards, #partners, #why-us, #faq, #get):
+        // 100% Normal website scrolling (1:1 standard natural scroll, zero modification)
+        if (isPastAnimations) {
+          return true;
+        }
+
+        // 2. Sections with scrolling animation (#scene, #flavours, #ps, #story):
+        // Make the scrolling just a little slower (~15% gentler scroll delta)
+        data.deltaY *= 0.85;
+        return true;
+      }
     });
     window.lenis = lenis;
 
@@ -17650,8 +17662,6 @@ try {
     lenis.on('scroll', () => {
       onScroll();
       if (typeof updateScrollFX === 'function') updateScrollFX();
-      if (typeof updateNavActive === 'function') updateNavActive();
-      if (typeof window.__wakeMainLoop === 'function') window.__wakeMainLoop();
     });
   }
 } catch (err) {
@@ -17953,16 +17963,16 @@ function initFramePreloader() {
   loadFrame(2);
 
   // 2. Load milestone anchor frames evenly spaced across timeline for fast scrubbing
-  for (let i = 0; i < TOTAL_FRAMES; i += 10) {
+  for (let i = 0; i < TOTAL_FRAMES; i += 6) {
     loadFrame(i);
   }
   loadFrame(TOTAL_FRAMES - 1);
 
-  // 3. Gently stream remaining frames in small batches so scrolling & main thread stay silky
+  // 3. Concurrently stream all remaining frames
   let nextIdx = 0;
   function streamFrames() {
     let count = 0;
-    while (nextIdx < TOTAL_FRAMES && count < 4) {
+    while (nextIdx < TOTAL_FRAMES && count < 8) {
       if (!frameImages[nextIdx]) {
         loadFrame(nextIdx);
         count++;
@@ -17970,10 +17980,10 @@ function initFramePreloader() {
       nextIdx++;
     }
     if (nextIdx < TOTAL_FRAMES) {
-      setTimeout(streamFrames, 40);
+      requestAnimationFrame(streamFrames);
     }
   }
-  setTimeout(streamFrames, 180);
+  requestAnimationFrame(streamFrames);
 }
 
 initFramePreloader();
@@ -18072,7 +18082,7 @@ const stickEl = document.querySelector('.stick');
 function getSceneTarget() {
   if (!scene) return 0;
   const sy = window.pageYOffset || document.documentElement.scrollTop;
-  const maxScroll = Math.max(1, (geoCache ? geoCache.sceneHeight : scene.offsetHeight) - innerHeight);
+  const maxScroll = Math.max(1, scene.offsetHeight - innerHeight);
   return clamp(sy / maxScroll);
 }
 
@@ -18105,25 +18115,19 @@ function parallaxPhones() {
 }
 
 function onScroll() {
-  const sy = window.pageYOffset || document.documentElement.scrollTop;
-  const sceneH = (typeof geoCache !== 'undefined' && geoCache.sceneHeight) ? geoCache.sceneHeight : 3000;
-  if (sy <= sceneH + innerHeight * 1.5) {
-    if (!pt) {
-      pt = true;
-      requestAnimationFrame(parallaxPhones);
-    }
-    target = getSceneTarget();
-    if (!isTicking) {
-      isTicking = true;
-      requestAnimationFrame(sceneLoop);
-    }
+  if (!pt) {
+    pt = true;
+    requestAnimationFrame(parallaxPhones);
+  }
+  target = getSceneTarget();
+  if (!isTicking) {
+    isTicking = true;
+    requestAnimationFrame(sceneLoop);
   }
 }
 
-if (!window.lenis) {
-  window.addEventListener('scroll', onScroll, { passive: true });
-}
-window.addEventListener('resize', onScroll, { passive: true });
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
 
 cur = target = getSceneTarget();
 renderScene(cur);
@@ -18178,11 +18182,10 @@ const howEl = $('how');
 const fillEl = $('fill');
 
 function updateScrollFX() {
-  const maxScroll = (typeof geoCache !== 'undefined' && geoCache.maxScroll)
-    ? geoCache.maxScroll
-    : Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const ratio = clamp((window.pageYOffset || window.scrollY || 0) / maxScroll);
-  if (bar) bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const pg = (scrollY / maxScroll * 100) + '%';
+  const bar = $('bar');
+  if (bar) bar.style.width = pg;
 
   // Horizontal story track
   if (trackEl && storyEl) {
@@ -18201,19 +18204,8 @@ function updateScrollFX() {
   }
 }
 
-if (!window.lenis) {
-  let fxTicking = false;
-  window.addEventListener('scroll', () => {
-    if (!fxTicking) {
-      fxTicking = true;
-      requestAnimationFrame(() => {
-        fxTicking = false;
-        updateScrollFX();
-      });
-    }
-  }, { passive: true });
-}
-window.addEventListener('resize', updateScrollFX, { passive: true });
+window.addEventListener('scroll', () => requestAnimationFrame(updateScrollFX), { passive: true });
+window.addEventListener('resize', updateScrollFX);
 updateScrollFX();
 
 if (reduce) {
@@ -18287,57 +18279,24 @@ const oCap = oStick ? oStick.querySelector('.o-cap') : null;
 
 // Cached geometry to prevent layout thrashing & jitter on scrolling
 let geoCache = { 
-  docHeight: 1,
-  maxScroll: 1,
-  sceneHeight: 3000,
   flavoursTop: 0, 
   flavoursHeight: 1, 
   psTop: 0, 
   psHeight: 1,
-  storyTop: 0,
-  storyHeight: 1,
-  appTop: 0,
-  appHeight: 1,
-  getTop: 999999,
   rgWidth: 1000,
   secsPositions: []
 };
-window.__pageGeo = geoCache;
 
 function updateGeoCache() {
-  const docH = Math.max(
-    document.body ? document.body.scrollHeight : 0,
-    document.documentElement ? document.documentElement.scrollHeight : 0
-  );
-  geoCache.docHeight = docH;
-  geoCache.maxScroll = Math.max(1, docH - window.innerHeight);
-
-  const sc = $('scene');
   const f = $('flavours');
   const p = $('ps');
-  const st = $('story');
-  const ap = $('app');
-  const gt = $('get');
-
-  if (sc) geoCache.sceneHeight = sc.offsetHeight;
   if (f) { geoCache.flavoursTop = f.offsetTop; geoCache.flavoursHeight = f.offsetHeight; }
   if (p) { geoCache.psTop = p.offsetTop; geoCache.psHeight = p.offsetHeight; }
-  if (st) { geoCache.storyTop = st.offsetTop; geoCache.storyHeight = st.offsetHeight; }
-  if (ap) { geoCache.appTop = ap.offsetTop; geoCache.appHeight = ap.offsetHeight; }
-  if (gt) { geoCache.getTop = gt.offsetTop; }
   if (rg) { geoCache.rgWidth = rg.clientWidth; }
   const allSecs = [...document.querySelectorAll('.sd a')].map(a => document.querySelector(a.getAttribute('href')));
   geoCache.secsPositions = allSecs.map(s => s ? s.offsetTop : 0);
 }
 window.addEventListener('resize', updateGeoCache, { passive: true });
-window.addEventListener('load', updateGeoCache, { passive: true });
-if (typeof ResizeObserver !== 'undefined' && document.body) {
-  let geoTimer = null;
-  new ResizeObserver(() => {
-    clearTimeout(geoTimer);
-    geoTimer = setTimeout(updateGeoCache, 120);
-  }).observe(document.body);
-}
 updateGeoCache();
 
 function fastProg(top, height) {
@@ -18658,14 +18617,12 @@ function scrollToAnchor(targetId) {
       try {
         window.lenis.start();
         window.lenis.resize();
-        window.lenis.scrollTo(0, { duration: 0.85, force: true });
+        window.lenis.scrollTo(0, { duration: 0.8, force: true });
       } catch (err) {
         console.warn('Lenis scroll error:', err);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
 
@@ -18677,7 +18634,7 @@ function scrollToAnchor(targetId) {
   const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
   const targetPos = Math.max(0, target.getBoundingClientRect().top + currentScrollY - navHeight);
 
-  // Use Lenis exclusively when active (avoid fighting native smooth scroll)
+  // 1. Lenis Smooth Scroll
   if (window.lenis) {
     try {
       window.lenis.start();
@@ -18685,11 +18642,19 @@ function scrollToAnchor(targetId) {
       window.lenis.scrollTo(targetPos, { duration: 0.9, force: true });
     } catch (err) {
       console.warn('Lenis scrollTo error:', err);
+    }
+  }
+
+  // 2. Browser native smooth scroll (executes concurrently for instant reliable response)
+  window.scrollTo({ top: targetPos, behavior: 'smooth' });
+
+  // 3. Fallback verification: ensure page reached destination
+  setTimeout(() => {
+    const afterY = window.pageYOffset || document.documentElement.scrollTop;
+    if (Math.abs(afterY - targetPos) > 40) {
       window.scrollTo({ top: targetPos, behavior: 'smooth' });
     }
-  } else {
-    window.scrollTo({ top: targetPos, behavior: 'smooth' });
-  }
+  }, 140);
 }
 
 // Direct click binding on all navigation links and buttons (Desktop Navbar, Mobile Menu, Side Dots)
@@ -18777,48 +18742,35 @@ function updateNavActive() {
   sd.forEach((a, i) => a.classList.toggle('on', i === act));
 
   if (dock) {
-    const scHeight = geoCache.sceneHeight || 0;
-    const getTop = geoCache.getTop || 999999;
+    const scHeight = $('scene') ? $('scene').offsetHeight : 0;
+    const getTop = $('get') ? $('get').offsetTop : 999999;
     const inBetween = (sy > scHeight * 0.7) && (sy < getTop - innerHeight * 0.5);
     const inPs = (sy >= geoCache.psTop - 50) && (sy <= geoCache.psTop + geoCache.psHeight - 50);
     const inFlavours = (sy >= geoCache.flavoursTop - 50) && (sy <= geoCache.flavoursTop + geoCache.flavoursHeight - 50);
-    const inApp = geoCache.appHeight > 1 ? (sy >= geoCache.appTop - 120 && sy <= geoCache.appTop + geoCache.appHeight - 80) : false;
+    const appSec = $('app');
+    const inApp = appSec ? (sy >= appSec.offsetTop - 120 && sy <= appSec.offsetTop + appSec.offsetHeight - 80) : false;
     dock.classList.toggle('on', inBetween && !inPs && !inFlavours && !inApp);
   }
 }
 
-if (!window.lenis) {
-  let navTicking = false;
-  window.addEventListener('scroll', () => {
-    if (!navTicking) {
-      navTicking = true;
-      requestAnimationFrame(() => {
-        navTicking = false;
-        updateNavActive();
-      });
-    }
-  }, { passive: true });
-}
+window.addEventListener('scroll', () => requestAnimationFrame(updateNavActive), { passive: true });
 updateNavActive();
 
-// On-demand silky smooth animation loop for slides (sleeps when settled/offscreen)
+// Silky smooth, jitter-filtered animation loop for orbit and slides
 let lastRenderedO = -999;
 let lastRenderedS = -999;
-let mainLoopActive = false;
 
-function runMainLoop() {
+(function mainLoop() {
   const sy = window.pageYOffset || document.documentElement.scrollTop;
   const to = fastProg(geoCache.flavoursTop, geoCache.flavoursHeight);
   const ts = fastProg(geoCache.psTop, geoCache.psHeight);
-
+  
+  // Silky smooth, relaxed glide sync - prevents fast jumps on rapid flicks
   sm.o = to;
-  const diffS = ts - sm.s;
-  if (Math.abs(diffS) < 0.0002) {
-    sm.s = ts;
-  } else {
-    sm.s += diffS * 0.12;
-  }
-
+  // Gentle lerp for .ps food slides so each scene lingers gracefully
+  // Gentle, relaxed lerp for .ps food slides so each scene lingers gracefully and never runs away on fast flicks
+  sm.s += (ts - sm.s) * 0.085;
+  
   const nearFlavours = sy >= (geoCache.flavoursTop - innerHeight * 1.1) && sy <= (geoCache.flavoursTop + geoCache.flavoursHeight + innerHeight * 0.2);
   const nearPS = sy >= (geoCache.psTop - innerHeight * 1.1) && sy <= (geoCache.psTop + geoCache.psHeight + innerHeight * 0.2);
 
@@ -18830,24 +18782,8 @@ function runMainLoop() {
     lastRenderedS = sm.s;
     updateSlides();
   }
-
-  if (nearPS && Math.abs(ts - sm.s) >= 0.0002) {
-    requestAnimationFrame(runMainLoop);
-  } else {
-    mainLoopActive = false;
-  }
-}
-
-window.__wakeMainLoop = function() {
-  if (!mainLoopActive) {
-    mainLoopActive = true;
-    requestAnimationFrame(runMainLoop);
-  }
-};
-if (!window.lenis) {
-  window.addEventListener('scroll', window.__wakeMainLoop, { passive: true });
-}
-window.__wakeMainLoop();
+  requestAnimationFrame(mainLoop);
+})();
 
 // --------------------------------------------------------------------------
 // EXPANDED CINEMATIC FOOD SHOWCASE: SUBTABS & CATEGORY QUICK-HOP
@@ -19518,22 +19454,12 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   function updateAppOnScroll() {
     const appSec = document.getElementById('app');
     if (!appSec) return;
+    const rect = appSec.getBoundingClientRect();
     const topOffset = 76; // header height
-    const geo = window.__pageGeo;
-    let appTop, appHeight;
-    if (geo && geo.appHeight > 1) {
-      appTop = geo.appTop;
-      appHeight = geo.appHeight;
-    } else {
-      const rect = appSec.getBoundingClientRect();
-      appTop = rect.top + (window.pageYOffset || window.scrollY || 0);
-      appHeight = appSec.offsetHeight;
-    }
-    const totalScrollable = appHeight - (window.innerHeight - topOffset);
+    const totalScrollable = appSec.offsetHeight - (window.innerHeight - topOffset);
     if (totalScrollable <= 0) return;
 
-    const sy = window.pageYOffset || window.scrollY || 0;
-    const scrolledPx = sy + topOffset - appTop;
+    const scrolledPx = topOffset - rect.top;
     const progress = Math.max(0, Math.min(1, scrolledPx / totalScrollable));
 
     let step = 0;
@@ -19564,11 +19490,10 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     }
   }
 
+  window.addEventListener('scroll', updateAppOnScroll, { passive: true });
   window.addEventListener('resize', updateAppOnScroll, { passive: true });
   if (window.lenis) {
     window.lenis.on('scroll', updateAppOnScroll);
-  } else {
-    window.addEventListener('scroll', updateAppOnScroll, { passive: true });
   }
 
   // Step cards click to smooth scroll into position
@@ -19770,7 +19695,7 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   }
 
   function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.round(rect.width * dpr);
     const h = Math.round(rect.height * dpr);
@@ -19899,36 +19824,28 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   let qIdx = 0;
   function processQueue() {
     if (qIdx >= queue.length) return;
-    const batch = queue.slice(qIdx, qIdx + 6);
-    qIdx += 6;
+    const batch = queue.slice(qIdx, qIdx + 10);
+    qIdx += 10;
     let loadedInBatch = 0;
     batch.forEach(idx => {
       loadFrame(idx, () => {
         loadedInBatch++;
         if (loadedInBatch === batch.length) {
-          setTimeout(processQueue, 30);
+          setTimeout(processQueue, 15);
         }
       });
     });
   }
-  setTimeout(processQueue, 400);
+  setTimeout(processQueue, 100);
 
-  // Scroll Sync with Gentle Lerp (on-demand RAF loop, sleeps when settled)
+  // Scroll Sync with Gentle Lerp for Slow, Cinematic Scrubbing
   let targetFrame = 0;
   let currentFrame = 0;
-  let isAnimLoopRunning = false;
 
   function onScroll() {
-    const geo = window.__pageGeo;
-    const sy = window.pageYOffset || window.scrollY || 0;
-    const top = (geo && geo.flavoursHeight > 1) ? geo.flavoursTop : section.offsetTop;
-    const height = (geo && geo.flavoursHeight > 1) ? geo.flavoursHeight : section.offsetHeight;
-    if (sy < top - window.innerHeight * 1.2 || sy > top + height + window.innerHeight * 1.2) {
-      return;
-    }
-
-    const span = Math.max(1, height - window.innerHeight);
-    const scrollWithin = sy - top;
+    const rect = section.getBoundingClientRect();
+    const span = Math.max(1, section.offsetHeight - window.innerHeight);
+    const scrollWithin = -rect.top;
     const prog = Math.min(1, Math.max(0, scrollWithin / span));
     targetFrame = prog * (TOTAL_FRAMES - 1);
 
@@ -19939,11 +19856,6 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
       if (f >= 0 && f < TOTAL_FRAMES && !frameLoaded[f]) {
         loadFrame(f);
       }
-    }
-
-    if (!isAnimLoopRunning) {
-      isAnimLoopRunning = true;
-      requestAnimationFrame(animLoop);
     }
   }
 
@@ -19956,15 +19868,12 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   function animLoop() {
     const diff = targetFrame - currentFrame;
     if (Math.abs(diff) > 0.04) {
-      currentFrame += diff * 0.18;
+      currentFrame += diff * 0.15;
       renderFrameAt(currentFrame, false);
-      requestAnimationFrame(animLoop);
-    } else {
-      currentFrame = targetFrame;
-      renderFrameAt(currentFrame, false);
-      isAnimLoopRunning = false;
     }
+    requestAnimationFrame(animLoop);
   }
+  requestAnimationFrame(animLoop);
 
   // Click navigation for the Chapter Rail buttons
   railBtns.forEach(btn => {
@@ -20135,7 +20044,7 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(rect.width * dpr);
     const h = Math.round(rect.height * dpr);
     if (canvas.width !== w || canvas.height !== h) {
@@ -20190,7 +20099,6 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 
   function renderFrameAt(frameFloat) {
     const frameIdx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameFloat)));
-    if (frameIdx === lastDrawnFrame) return;
 
     for (let off = -12; off <= 12; off++) {
       const neighbor = frameIdx + off;
@@ -20254,51 +20162,36 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     applyStepTheme(STEPS[0]);
   });
 
-  // Background parallel loading in gentle batches of 8
+  // Fast background parallel loading in batches of 16
   let preloadCursor = 24;
   function preloadWorker() {
     if (preloadCursor >= TOTAL_FRAMES) return;
     const batch = [];
-    for (let b = 0; b < 8 && preloadCursor < TOTAL_FRAMES; b++, preloadCursor++) {
+    for (let b = 0; b < 16 && preloadCursor < TOTAL_FRAMES; b++, preloadCursor++) {
       batch.push(loadFrame(preloadCursor));
     }
     Promise.all(batch).then(() => {
-      setTimeout(preloadWorker, 35);
+      setTimeout(preloadWorker, 15);
     });
   }
-  setTimeout(preloadWorker, 600);
+  setTimeout(preloadWorker, 60);
 
-  // Snappy, Butter-Smooth Scroll Tracking (on-demand RAF loop, sleeps when settled)
+  // Snappy, Butter-Smooth Scroll Tracking
   let targetFrame = 0;
   let currentFrame = 0;
-  let isAnimLoopRunning = false;
 
   function calculateTargetFrame() {
     if (!section) return 0;
-    const geo = window.__pageGeo;
-    const sy = window.pageYOffset || window.scrollY || 0;
-    const top = (geo && geo.storyHeight > 1) ? geo.storyTop : section.offsetTop;
-    const height = (geo && geo.storyHeight > 1) ? geo.storyHeight : section.offsetHeight;
-    const maxScroll = height - window.innerHeight;
+    const rect = section.getBoundingClientRect();
+    const maxScroll = section.offsetHeight - window.innerHeight;
     if (maxScroll <= 0) return 0;
-    const scrolled = sy - top;
+    const scrolled = -rect.top;
     const progress = Math.max(0, Math.min(1, scrolled / maxScroll));
     return progress * (TOTAL_FRAMES - 1);
   }
 
   function onScroll() {
-    const geo = window.__pageGeo;
-    const sy = window.pageYOffset || window.scrollY || 0;
-    const top = (geo && geo.storyHeight > 1) ? geo.storyTop : section.offsetTop;
-    const height = (geo && geo.storyHeight > 1) ? geo.storyHeight : section.offsetHeight;
-    if (sy < top - window.innerHeight * 1.2 || sy > top + height + window.innerHeight * 1.2) {
-      return;
-    }
     targetFrame = calculateTargetFrame();
-    if (!isAnimLoopRunning) {
-      isAnimLoopRunning = true;
-      requestAnimationFrame(animLoop);
-    }
   }
 
   if (window.lenis) {
@@ -20307,19 +20200,16 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // Silky-Smooth Cinema Playback Lerp Loop
+  // Slow, Silky-Smooth Cinema Playback Lerp Loop (Gentle 0.09 factor)
   function animLoop() {
     const diff = targetFrame - currentFrame;
-    if (Math.abs(diff) > 0.04) {
-      currentFrame += diff * 0.16;
+    if (Math.abs(diff) > 0.01) {
+      currentFrame += diff * 0.14;
       renderFrameAt(currentFrame);
-      requestAnimationFrame(animLoop);
-    } else {
-      currentFrame = targetFrame;
-      renderFrameAt(currentFrame);
-      isAnimLoopRunning = false;
     }
+    requestAnimationFrame(animLoop);
   }
+  requestAnimationFrame(animLoop);
 
   // Chapter Rail Buttons Click Navigation
   railBtns.forEach(btn => {
@@ -20427,23 +20317,15 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   const progressFill = document.getElementById('retroScrollProgressFill');
   if (progressFill) {
     function updateScrollRunner() {
-      const geo = window.__pageGeo;
-      const docHeight = (geo && geo.maxScroll > 1)
-        ? geo.maxScroll
-        : (document.documentElement.scrollHeight - window.innerHeight);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight <= 0) {
         progressFill.style.width = '0%';
         return;
       }
-      const sy = window.pageYOffset || window.scrollY || 0;
-      const scrolled = Math.max(0, Math.min(1, sy / docHeight));
-      progressFill.style.width = (scrolled * 100).toFixed(2) + '%';
+      const scrolled = Math.max(0, Math.min(1, window.scrollY / docHeight));
+      progressFill.style.width = (scrolled * 100) + '%';
     }
-    if (window.lenis) {
-      window.lenis.on('scroll', updateScrollRunner);
-    } else {
-      window.addEventListener('scroll', updateScrollRunner, { passive: true });
-    }
+    window.addEventListener('scroll', updateScrollRunner, { passive: true });
     window.addEventListener('resize', updateScrollRunner, { passive: true });
     updateScrollRunner();
   }
@@ -20483,36 +20365,29 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     { id: 'get', name: 'Order App' }
   ];
 
-  let sectionTops = [];
-
   function getActiveSectionName(sy) {
     const vh = window.innerHeight || 800;
     const midY = sy + vh * 0.45;
     for (let i = sections.length - 1; i >= 0; i--) {
-      if (sectionTops[i] !== undefined && midY >= sectionTops[i]) {
-        return sections[i].name;
+      const el = document.getElementById(sections[i].id);
+      if (el) {
+        const top = el.offsetTop;
+        if (midY >= top) return sections[i].name;
       }
     }
     return 'Home';
   }
 
   function updateDimensions() {
-    const geo = window.__pageGeo;
-    const docHeight = (geo && geo.docHeight > 1)
-      ? geo.docHeight
-      : Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight,
-          document.body.offsetHeight,
-          document.documentElement.offsetHeight
-        );
+    const docHeight = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight,
+      document.body.offsetHeight,
+      document.documentElement.offsetHeight
+    );
     const winHeight = window.innerHeight || 800;
     maxScroll = Math.max(1, docHeight - winHeight);
     trackHeight = track.clientHeight;
-    sectionTops = sections.map(s => {
-      const el = document.getElementById(s.id);
-      return el ? el.offsetTop : 9999999;
-    });
     
     // Proportional thumb height (clamped between 38px and 140px)
     thumbHeight = Math.max(38, Math.min(140, (winHeight / docHeight) * trackHeight));
@@ -20525,7 +20400,7 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     const currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     const scrollFraction = Math.min(1, Math.max(0, currentScrollY / maxScroll));
     const thumbTop = scrollFraction * maxThumbTop;
-    thumb.style.transform = `translate(-50%, ${thumbTop.toFixed(1)}px)`;
+    thumb.style.transform = `translate(-50%, ${thumbTop}px)`;
     if (tooltip) {
       tooltip.textContent = getActiveSectionName(currentScrollY);
     }
@@ -20536,10 +20411,9 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     syncThumbPosition();
   }, { passive: true });
 
+  window.addEventListener('scroll', syncThumbPosition, { passive: true });
   if (window.lenis) {
     window.lenis.on('scroll', syncThumbPosition);
-  } else {
-    window.addEventListener('scroll', syncThumbPosition, { passive: true });
   }
 
   setTimeout(() => {
@@ -20646,17 +20520,10 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   });
 
   function checkVisibility() {
-    const geo = window.__pageGeo;
-    const sy = window.pageYOffset || window.scrollY || 0;
-    const winH = window.innerHeight || 800;
-    if (geo && geo.getTop < 999999) {
-      if (geo.getTop - sy <= winH * 0.7) {
-        btn.classList.add('hidden');
-        return;
-      }
-    } else {
-      const getSec = document.getElementById('get');
-      if (getSec && getSec.getBoundingClientRect().top <= winH * 0.7) {
+    const getSec = document.getElementById('get');
+    if (getSec) {
+      const rect = getSec.getBoundingClientRect();
+      if (rect.top <= (window.innerHeight || 800) * 0.7) {
         btn.classList.add('hidden');
         return;
       }
@@ -20664,10 +20531,9 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     btn.classList.remove('hidden');
   }
 
+  window.addEventListener('scroll', checkVisibility, { passive: true });
   if (window.lenis) {
     window.lenis.on('scroll', checkVisibility);
-  } else {
-    window.addEventListener('scroll', checkVisibility, { passive: true });
   }
   checkVisibility();
 })();
@@ -20712,11 +20578,12 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     if (e && typeof e.scroll === 'number') {
       y = e.scroll;
     }
-    const geo = window.__pageGeo;
+    const docHeight = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight
+    );
     const winHeight = window.innerHeight || 800;
-    const maxScroll = (geo && geo.maxScroll > 1)
-      ? geo.maxScroll
-      : Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - winHeight;
+    const maxScroll = docHeight - winHeight;
 
     // 1. If at very top (< 25px), point DOWN so user can click to go below
     if (y <= 25) {
@@ -20726,8 +20593,8 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     }
 
     // 2. If near bottom of page (within 240px of bottom or #get reached), point UP to hero
-    const getTopRel = (geo && geo.getTop < 999999) ? (geo.getTop - y) : 999999;
-    const isNearBottom = (getTopRel <= winHeight * 0.75) || (y >= maxScroll - 240);
+    const getSec = document.getElementById('get');
+    const isNearBottom = (getSec && getSec.getBoundingClientRect().top <= winHeight * 0.75) || (y >= maxScroll - 240);
 
     if (isNearBottom) {
       setDirection('up');
@@ -20766,10 +20633,9 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     }
   });
 
+  window.addEventListener('scroll', handleScroll, { passive: true });
   if (window.lenis) {
     window.lenis.on('scroll', handleScroll);
-  } else {
-    window.addEventListener('scroll', handleScroll, { passive: true });
   }
   handleScroll();
 })();
