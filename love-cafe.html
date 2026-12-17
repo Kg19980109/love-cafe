@@ -15245,6 +15245,126 @@ html {
   }
 }
 
+/* ==========================================================================
+   #rewards: REDESIGNED VIP LOYALTY REWARDS (MATCHING BALOO 2 + DM SANS)
+   ========================================================================== */
+.lc-rewards-redesign {
+  background: var(--cream) radial-gradient(#f9d3da 2px, transparent 2.5px) 0 0/30px 30px !important;
+  border-top: 3px solid var(--line) !important;
+  border-bottom: 3px solid var(--line) !important;
+  padding: clamp(46px, 6vw, 76px) 16px !important;
+}
+.lc-rewards-redesign .cp-crown-badge {
+  background: #ffd23f !important;
+  border: 2.5px solid var(--line) !important;
+  box-shadow: 0 3px 0 var(--line) !important;
+  color: var(--line) !important;
+  font-family: var(--disp) !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  padding: 5px 14px !important;
+}
+.lc-rewards-redesign .cp-headline {
+  font-family: var(--disp) !important;
+  font-size: clamp(28px, 6.8vw, 46px) !important;
+  font-weight: 800 !important;
+  line-height: 1.06 !important;
+  color: var(--line) !important;
+  margin: 12px 0 8px !important;
+}
+.lc-rewards-redesign .cp-headline em {
+  font-style: normal !important;
+  color: var(--rasp) !important;
+  text-shadow: 2px 2px 0 #fff !important;
+}
+.lc-rewards-redesign .cp-subhead {
+  font-family: var(--sans) !important;
+  font-size: clamp(14px, 3.5vw, 16px) !important;
+  color: #542232 !important;
+  line-height: 1.48 !important;
+}
+.lc-rewards-redesign .cp-vip-card {
+  border: 3px solid var(--line) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 7px 0 var(--line), 0 18px 34px rgba(90, 6, 36, 0.22) !important;
+}
+.lc-rewards-redesign .cp-card-number {
+  font-family: var(--disp) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+}
+.lc-rewards-redesign .cp-card-tier-tag,
+.lc-rewards-redesign .cp-vip-pass-lbl,
+.lc-rewards-redesign .cp-balance-caption,
+.lc-rewards-redesign .cp-points-lbl,
+.lc-rewards-redesign .cp-member-name {
+  font-family: var(--disp) !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+}
+.lc-rewards-redesign .cp-points-row b {
+  font-family: var(--disp) !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+}
+.lc-rewards-redesign .cp-info-card {
+  border: 3px solid var(--line) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 0 var(--line) !important;
+  padding: 13px 14px !important;
+}
+.lc-rewards-redesign .cp-info-card h4 {
+  font-family: var(--disp) !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: var(--line) !important;
+  margin: 4px 0 2px !important;
+}
+.lc-rewards-redesign .cp-info-card p {
+  font-family: var(--sans) !important;
+  font-size: 13.5px !important;
+  line-height: 1.42 !important;
+  color: #542232 !important;
+  margin: 0 !important;
+}
+.lc-rewards-redesign .cp-tag-pill {
+  font-family: var(--disp) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+}
+.lc-rewards-redesign .cp-bonus-cta-box {
+  background: #fff !important;
+  border: 3px solid var(--line) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 5px 0 var(--line) !important;
+  padding: 14px !important;
+}
+.lc-rewards-redesign .bonus-badge {
+  font-family: var(--disp) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  background: #ffd23f !important;
+  color: var(--line) !important;
+  border: 1.5px solid var(--line) !important;
+}
+.lc-rewards-redesign .bonus-text {
+  font-family: var(--sans) !important;
+  font-size: 13.5px !important;
+  color: var(--line) !important;
+}
+.lc-rewards-redesign .cp-claim-rewards-btn {
+  font-family: var(--disp) !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  border: 2.5px solid var(--line) !important;
+  box-shadow: 0 4px 0 var(--line) !important;
+  background: linear-gradient(135deg, #ff3d77 0%, #e6195a 100%) !important;
+}
 </style></head><body class="locked">
 <!-- Cartoony Retro Cinema Scroll Progress Bar & Mascot -->
 <div class="retro-scroll-progress-wrap" id="retroScrollProgressWrap" aria-hidden="true">
@@ -16506,24 +16626,6 @@ html {
         <p class="app-subtitle-desc">
           Skip interval queues. Scan your seat QR, pick chef-crafted snacks, and get silent delivery straight to your recliner in ~10 mins.
         </p>
-
-        <!-- Lucrative VIP Pass Card -->
-        <div class="app-lucrative-coupon-card" id="appCouponVoucher" role="button" tabindex="0" title="Tap to copy coupon code">
-          <div class="alcc-left">
-            <div class="alcc-gift-icon" aria-hidden="true">🎁</div>
-            <div class="alcc-details">
-              <div class="alcc-tag-head">★ VIP CINEMA WELCOME PASS</div>
-              <b class="alcc-val">₹100 Instant Discount</b>
-              <span>Use on 1st seat order · <em>+ 2X CinePoints</em></span>
-            </div>
-          </div>
-          <div class="alcc-right">
-            <div class="alcc-code-pill" id="appCouponCodeBtn">
-              <span>CODE:</span> <b>POPCORN100</b>
-            </div>
-            <span class="alcc-tap-tip" id="appCouponTip">Tap to Copy ✨</span>
-          </div>
-        </div>
       </div>
 
       <!-- Play Store Style 3-Screen Preview Strip (All 3 Images Visible) -->
@@ -17260,157 +17362,97 @@ html {
      CINEPOINTS VIP REWARDS SECTION (#rewards) — COMPACT, INFORMATIVE & LUXURY
      (Preserves Loved 3D VIP Credit Card · Informative Core Perks · Less Mobile Scrolling)
      ========================================================================== -->
-<section class="sec cinepoints-master-section" id="rewards" aria-label="CinePoints VIP Rewards">
-  <!-- Theatrical Rose & Gold Ambient Glows -->
-  <div class="cp-ambient-aura cp-aura-rose" aria-hidden="true"></div>
-  <div class="cp-ambient-aura cp-aura-gold" aria-hidden="true"></div>
-
+<section class="sec cinepoints-master-section lc-rewards-redesign" id="rewards" aria-label="CinePoints VIP Rewards">
   <div class="cp-inner-container">
-    <!-- Header Block (Compact & Punchy) -->
     <div class="cp-header-center">
       <div class="cp-crown-badge">
-        <span class="cp-badge-icon">👑</span>
-        <span>VIP LOYALTY REWARDS · CINEPOINTS™</span>
-        <span class="cp-badge-sparkle">✨</span>
+        <span>👑</span>
+        <span>VIP LOYALTY REWARDS · CINEPOINTS</span>
       </div>
-      <h2 class="cp-headline">Watch Movies. <span class="cp-gradient-text">Earn Real Treats.</span></h2>
+      <h2 class="cp-headline">Watch Movies. <em>Earn Real Treats.</em></h2>
       <p class="cp-subhead">
-        Turn every cinema ticket and in-seat snack into delicious rewards across all 9 partner multiplexes.
+        Every ticket and in-seat snack earns CinePoints you can spend like cash across all partner cinemas.
       </p>
     </div>
 
-    <!-- Main Showcase: 2 Columns on Desktop, Stacked & Compact on Mobile -->
     <div class="cp-compact-grid">
-      <!-- Left Column: The Loved 3D VIP Credit Card -->
+      <!-- Left: Interactive VIP Card -->
       <div class="cp-card-col">
-        <div class="cp-card-stage">
-          <!-- Floating Interactive Perks -->
-          <div class="cp-float-chip chip-top-left" aria-hidden="true">
-            <span class="chip-emoji">🍿</span>
-            <div class="chip-text">
-              <b>Free Treats Unlocked</b>
-              <small>From 300 Pts</small>
+        <div class="pc cp-vip-card" role="img" aria-label="LOVE CAFE CinePoints Gold VIP Card">
+          <div class="cp-card-sheen" aria-hidden="true"></div>
+          <div class="cp-card-topbar">
+            <div class="brand">
+              <img src="assets/love_logo_nav_twotone.png" alt="LOVE CAFE" class="cp-card-logo">
             </div>
-          </div>
-          <div class="cp-float-chip chip-bottom-right" aria-hidden="true">
-            <span class="chip-emoji">⚡</span>
-            <div class="chip-text">
-              <b>10 Pts / ₹100 Spent</b>
-              <small>Auto-credited to seat</small>
-            </div>
+            <span class="cp-vip-pass-lbl">VIP PASS</span>
           </div>
 
-          <!-- Photorealistic Holographic VIP Metal Credit Card (.pc preserves tilt & click burst) -->
-          <div class="pc cp-vip-card" role="img" aria-label="LOVE CAFE CinePoints Gold Recliner VIP Membership Card">
-            <div class="cp-card-sheen" aria-hidden="true"></div>
-            
-            <!-- Card Top: Brand & Contactless Symbol -->
-            <div class="cp-card-topbar">
-              <div class="brand">
-                <img src="assets/love_logo_nav_twotone.png" alt="LOVE CAFE" class="cp-card-logo">
-              </div>
-              <div class="cp-contactless-wrap">
-                <span class="cp-nfc-wave">)))</span>
-                <span class="cp-vip-pass-lbl">VIP PASS</span>
+          <div class="cp-card-middle">
+            <div class="cp-emv-chip" aria-hidden="true">
+              <span class="chip-line horizontal"></span>
+              <span class="chip-line vertical"></span>
+            </div>
+            <div class="cp-card-tier-tag">GOLD RECLINER MEMBER</div>
+            <div class="cp-card-number">•••• •••• •••• 2026</div>
+          </div>
+
+          <div class="cp-card-bottombar">
+            <div class="cp-balance-box">
+              <span class="cp-balance-caption">REWARD BALANCE</span>
+              <div class="cp-points-row">
+                <b id="cnt">1,250</b>
+                <span class="cp-points-lbl">PTS</span>
               </div>
             </div>
-
-            <!-- Card Middle: Realistic EMV Gold Chip & Card Number -->
-            <div class="cp-card-middle">
-              <div class="cp-emv-chip" aria-hidden="true">
-                <span class="chip-line horizontal"></span>
-                <span class="chip-line vertical"></span>
-              </div>
-              <div class="cp-card-tier-tag">★ GOLD RECLINER MEMBER ★</div>
-              <div class="cp-card-number">•••• •••• •••• 2026</div>
-            </div>
-
-            <!-- Card Bottom: Live Points Balance & Validity -->
-            <div class="cp-card-bottombar">
-              <div class="cp-balance-box">
-                <span class="cp-balance-caption">AVAILABLE REWARD BALANCE</span>
-                <div class="cp-points-row">
-                  <span class="cp-coin-symbol">🪙</span>
-                  <b id="cnt">1,250</b>
-                  <span class="cp-points-lbl">CINEPOINTS</span>
-                </div>
-              </div>
-              <div class="cp-member-info">
-                <span class="cp-member-name">CINEMA PATRON</span>
-                <span class="cp-tap-hint">TAP TO CELEBRATE 🎉</span>
-              </div>
+            <div class="cp-member-info">
+              <span class="cp-member-name">TAP CARD</span>
+              <span class="cp-tap-hint">Celebrate 🎉</span>
             </div>
           </div>
         </div>
-
         <div class="cp-card-footer-note">
-          <span>💳 Accepted at all 9 partner multiplex kitchens in West Bengal &amp; Bihar.</span>
+          <span>Accepted at all 9 partner multiplex kitchens in West Bengal &amp; Bihar.</span>
         </div>
       </div>
 
-      <!-- Right Column: Informative, Easy-to-Understand Hub (No Fluff) -->
+      <!-- Right: Clean, Colorful Perks -->
       <div class="cp-info-col">
-        <div class="cp-info-badge-header">
-          <span class="cp-info-title">✨ HOW CINEPOINTS WORK</span>
-          <span class="cp-info-subtitle">Simple · Transparent · 100% Direct Value</span>
-        </div>
-
-        <!-- 3 Colorful, Attractive Informative Cards (High Signal, No Bloat) -->
         <div class="cp-info-cards-stack">
-          <!-- Card 1: How You Earn (Gold Sunburst) -->
           <div class="cp-info-card card-gold">
-            <div class="cp-info-icon-box box-gold">
-              <span>🪙</span>
-            </div>
+            <div class="cp-info-icon-box box-gold"><span>🪙</span></div>
             <div class="cp-info-content">
-              <div class="cp-card-badge-row">
-                <span class="cp-tag-pill pill-gold">⚡ 10% CASHBACK RATE</span>
-              </div>
-              <h4>1. Earn with Every Order</h4>
-              <p>Get <strong>10 CinePoints for every ₹100</strong> spent on movie tickets and in-seat gourmet dining.</p>
+              <span class="cp-tag-pill pill-gold">10% BACK</span>
+              <h4>1. Earn on Every Order</h4>
+              <p>Get <strong>10 CinePoints per ₹100</strong> spent on tickets and in-seat food.</p>
             </div>
           </div>
 
-          <!-- Card 2: Direct Rupee Value (Candy Rose) -->
           <div class="cp-info-card card-rose">
-            <div class="cp-info-icon-box box-rose">
-              <span>💎</span>
-            </div>
+            <div class="cp-info-icon-box box-rose"><span>💎</span></div>
             <div class="cp-info-content">
-              <div class="cp-card-badge-row">
-                <span class="cp-tag-pill pill-rose">💰 1 POINT = ₹1 CASH</span>
-              </div>
-              <h4>2. Pure 1:1 Rupee Value</h4>
-              <p>Zero confusing points rates. <strong>1 CinePoint = ₹1 Cash discount</strong> applied directly at seat checkout.</p>
+              <span class="cp-tag-pill pill-rose">1 PT = ₹1</span>
+              <h4>2. Direct Rupee Value</h4>
+              <p><strong>1 CinePoint = ₹1 discount</strong> applied directly at seat checkout.</p>
             </div>
           </div>
 
-          <!-- Card 3: Instant In-Seat Upgrades (Electric Violet) -->
           <div class="cp-info-card card-purple">
-            <div class="cp-info-icon-box box-purple">
-              <span>🎟️</span>
-            </div>
+            <div class="cp-info-icon-box box-purple"><span>🍿</span></div>
             <div class="cp-info-content">
-              <div class="cp-card-badge-row">
-                <span class="cp-tag-pill pill-purple">🍿 ZERO EXPIRY · FREE TREATS</span>
-              </div>
-              <h4>3. Instant In-Seat Upgrades</h4>
-              <p>Redeem anytime in the Love Cafe app for <strong>free popcorn, hot pizzas, craft drinks, or movie tickets</strong>.</p>
+              <span class="cp-tag-pill pill-purple">NO EXPIRY</span>
+              <h4>3. Free Cinema Treats</h4>
+              <p>Redeem anytime for <strong>popcorn, pizzas, burgers, or drinks</strong>.</p>
             </div>
           </div>
         </div>
 
-        <!-- Welcome Bonus Callout & Golden Ticket CTA -->
         <div class="cp-bonus-cta-box">
           <div class="cp-bonus-banner">
-            <span class="bonus-badge">🎁 INSTANT SIGNUP BONUS</span>
-            <span class="bonus-text">Get <strong>100 Free CinePoints (₹100 value)</strong> credited to your wallet upon free app signup!</span>
+            <span class="bonus-badge">SIGNUP BONUS</span>
+            <span class="bonus-text">Get <strong>100 Free CinePoints (₹100)</strong> when you join in the app!</span>
           </div>
-
-          <a href="#get" class="cp-claim-rewards-btn">
-            <span class="btn-star">✨</span>
-            <span class="btn-main-txt">Claim 100 Free Bonus Points in App</span>
-            <span class="btn-arrow">→</span>
+          <a href="#get" class="cp-claim-rewards-btn" data-dl>
+            <span>Claim 100 Free Points in App →</span>
           </a>
         </div>
       </div>
