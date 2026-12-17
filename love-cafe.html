@@ -14978,6 +14978,49 @@ html {
   color: #ffd23f !important;
 }
 
+/* ==========================================================================
+   MOBILE-FIRST SCROLL & GPU PERFORMANCE CALIBRATION
+   ========================================================================== */
+@media (max-width: 900px) {
+  html, body {
+    overflow-x: clip !important;
+    overscroll-behavior-y: none;
+  }
+  /* Calibrated mobile scroll runways so every animated section feels consistent */
+  #scene {
+    height: 300vh !important;
+  }
+  .food-frames-showcase {
+    height: 360vh !important;
+  }
+  .ps {
+    height: 440vh !important;
+  }
+  .cinema-journey-section {
+    height: 340vh !important;
+  }
+  /* Promote sticky viewports to own compositor layer */
+  .stick, .ff-stick, .cj-stick, .ps-stick {
+    contain: layout style paint;
+    transform: translateZ(0);
+  }
+  /* Disable expensive backdrop-filter blur over 60fps animating canvases on mobile GPUs */
+  .ff-canvas-glass-badge,
+  .ff-story-card,
+  .ff-rail,
+  .cj-story-card,
+  .cj-glass-badge,
+  .cj-rail,
+  .sd,
+  .dock {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .ff-story-card,
+  .cj-story-card {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+}
 </style></head><body class="locked">
 <!-- Cartoony Retro Cinema Scroll Progress Bar & Mascot -->
 <div class="retro-scroll-progress-wrap" id="retroScrollProgressWrap" aria-hidden="true">
@@ -17984,30 +18027,19 @@ const prog = el => {
   return clamp(-r.top / Math.max(1, r.height - innerHeight));
 };
 
-// Premium Silky Smooth Scrolling (Lenis v1.1.18 - Calibrated Hybrid Pacing: Slightly Slower For Animated Sections, 100% Normal For Content Sections)
+// Premium Silky Smooth Scrolling (Lenis v1.1.18 - Native Mobile Touch + Smooth Desktop Wheel)
 let lenis = null;
 try {
   if (typeof Lenis !== 'undefined' && !reduce) {
     lenis = new Lenis({
-      duration: 1.0, // Standard silky modern website duration
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.2, // Slightly faster responsive wheel travel
-      syncTouch: true, // Smooth touch for mobile
-      touchMultiplier: 1.15, // Slightly faster finger tracking on mobile
-      touchInertiaMultiplier: 14, // Natural, pleasant momentum glide on mobile
-      syncTouchLerp: 0.08,
-      infinite: false,
-      virtualScroll: function(data) {
-        // Faster, snappier scroll from #cinemas ("Coming to a screen near you") downward
-        const cinemasEl = document.getElementById('cinemas');
-        if (cinemasEl && cinemasEl.getBoundingClientRect().top <= window.innerHeight * 0.65) {
-          data.deltaY *= 1.45;
-        }
-        return true;
-      }
+      wheelMultiplier: 1.0,
+      syncTouch: false, // Use native 60/120fps compositor touch scrolling on mobile; scroll animations still track window scroll
+      infinite: false
     });
     window.lenis = lenis;
 
@@ -18020,11 +18052,6 @@ try {
       requestAnimationFrame(lenisRaf);
     }
     requestAnimationFrame(lenisRaf);
-
-    lenis.on('scroll', () => {
-      onScroll();
-      if (typeof updateScrollFX === 'function') updateScrollFX();
-    });
   }
 } catch (err) {
   console.warn('Lenis smooth scroll initialization:', err);
@@ -18330,11 +18357,11 @@ function initFramePreloader() {
   }
   loadFrame(TOTAL_FRAMES - 1);
 
-  // 3. Concurrently stream all remaining frames
+  // 3. Gently stream remaining frames in small batches so mobile touch stays responsive
   let nextIdx = 0;
   function streamFrames() {
     let count = 0;
-    while (nextIdx < TOTAL_FRAMES && count < 8) {
+    while (nextIdx < TOTAL_FRAMES && count < 4) {
       if (!frameImages[nextIdx]) {
         loadFrame(nextIdx);
         count++;
@@ -18342,7 +18369,7 @@ function initFramePreloader() {
       nextIdx++;
     }
     if (nextIdx < TOTAL_FRAMES) {
-      requestAnimationFrame(streamFrames);
+      setTimeout(() => requestAnimationFrame(streamFrames), 40);
     }
   }
   requestAnimationFrame(streamFrames);
@@ -18450,11 +18477,11 @@ function getSceneTarget() {
 
 function sceneLoop() {
   const diff = target - cur;
-  if (Math.abs(diff) < 0.0004) {
+  if (Math.abs(diff) < 0.0008) {
     cur = target;
     isTicking = false;
   } else {
-    cur += diff * 0.32;
+    cur += diff * 0.42;
     isTicking = true;
     requestAnimationFrame(sceneLoop);
   }
@@ -18469,6 +18496,7 @@ function parallaxPhones() {
   pt = false;
   if (!pw) return;
   const r = pw.getBoundingClientRect();
+  if (r.bottom < -120 || r.top > innerHeight + 120) return;
   const m = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
   ph.forEach((e, i) => {
     const rot = [-6, 0, 6][i] || 0;
@@ -18589,8 +18617,17 @@ function updateScrollFX() {
   }
 }
 
-window.addEventListener('scroll', () => requestAnimationFrame(updateScrollFX), { passive: true });
-window.addEventListener('resize', updateScrollFX);
+let scrollFxQueued = false;
+function scheduleScrollFX() {
+  if (scrollFxQueued) return;
+  scrollFxQueued = true;
+  requestAnimationFrame(() => {
+    scrollFxQueued = false;
+    updateScrollFX();
+  });
+}
+window.addEventListener('scroll', scheduleScrollFX, { passive: true });
+window.addEventListener('resize', scheduleScrollFX, { passive: true });
 updateScrollFX();
 
 if (reduce) {
@@ -19141,23 +19178,26 @@ function updateNavActive() {
 window.addEventListener('scroll', () => requestAnimationFrame(updateNavActive), { passive: true });
 updateNavActive();
 
-// Silky smooth, jitter-filtered animation loop for orbit and slides
+// Silky smooth, on-demand animation loop for orbit and slides (pauses when off-screen or settled)
 let lastRenderedO = -999;
 let lastRenderedS = -999;
+let mainLoopActive = false;
 
-(function mainLoop() {
+function mainLoop() {
   const sy = window.pageYOffset || document.documentElement.scrollTop;
-  const to = fastProg(geoCache.flavoursTop, geoCache.flavoursHeight);
-  const ts = fastProg(geoCache.psTop, geoCache.psHeight);
-  
-  // Silky smooth, relaxed glide sync - prevents fast jumps on rapid flicks
-  sm.o = to;
-  // Gentle lerp for .ps food slides so each scene lingers gracefully
-  // Gentle, relaxed lerp for .ps food slides so each scene lingers gracefully and never runs away on fast flicks
-  sm.s += (ts - sm.s) * 0.085;
-  
   const nearFlavours = sy >= (geoCache.flavoursTop - innerHeight * 1.1) && sy <= (geoCache.flavoursTop + geoCache.flavoursHeight + innerHeight * 0.2);
   const nearPS = sy >= (geoCache.psTop - innerHeight * 1.1) && sy <= (geoCache.psTop + geoCache.psHeight + innerHeight * 0.2);
+
+  if (!nearFlavours && !nearPS) {
+    mainLoopActive = false;
+    return;
+  }
+
+  const to = fastProg(geoCache.flavoursTop, geoCache.flavoursHeight);
+  const ts = fastProg(geoCache.psTop, geoCache.psHeight);
+
+  sm.o = to;
+  sm.s += (ts - sm.s) * 0.35;
 
   if (nearFlavours && Math.abs(sm.o - lastRenderedO) > 0.0001) {
     lastRenderedO = sm.o;
@@ -19167,8 +19207,29 @@ let lastRenderedS = -999;
     lastRenderedS = sm.s;
     updateSlides();
   }
-  requestAnimationFrame(mainLoop);
-})();
+
+  if (nearPS && Math.abs(ts - sm.s) > 0.0005) {
+    requestAnimationFrame(mainLoop);
+  } else {
+    if (nearPS) {
+      sm.s = ts;
+      if (Math.abs(sm.s - lastRenderedS) > 0.0001) {
+        lastRenderedS = sm.s;
+        updateSlides();
+      }
+    }
+    mainLoopActive = false;
+  }
+}
+
+function kickMainLoop() {
+  if (!mainLoopActive) {
+    mainLoopActive = true;
+    requestAnimationFrame(mainLoop);
+  }
+}
+window.addEventListener('scroll', kickMainLoop, { passive: true });
+kickMainLoop();
 
 // --------------------------------------------------------------------------
 // EXPANDED CINEMATIC FOOD SHOWCASE: SUBTABS & CATEGORY QUICK-HOP
@@ -20086,7 +20147,8 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   }
 
   function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = window.innerWidth <= 900;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.round(rect.width * dpr);
     const h = Math.round(rect.height * dpr);
@@ -20197,44 +20259,62 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     img.src = getFrameSrc(idx);
   }
 
-  // Immediate Tier 0: Key Anchor frames for all 6 food chapters!
-  const ANCHOR_FRAMES = [0, 25, 55, 75, 105, 130, 160, 185, 210, 235, 260, 285, 299];
-  ANCHOR_FRAMES.forEach(idx => loadFrame(idx, () => {
-    if (idx === 0) {
-      resizeCanvas();
-      renderFrameAt(0, true);
-    }
-  }));
+  // Immediate Tier 0: Frame 0 only on startup; defer remaining anchor & sequence frames until near viewport
+  loadFrame(0, () => {
+    resizeCanvas();
+    renderFrameAt(0, true);
+  });
 
-  // Tier 1 & 2 Background queue
+  // Tier 1 & 2 Background queue (started lazily via IntersectionObserver)
   let queue = [];
+  const ANCHOR_FRAMES = [25, 55, 75, 105, 130, 160, 185, 210, 235, 260, 285, 299];
+  ANCHOR_FRAMES.forEach(idx => queue.push(idx));
   for (let i = 0; i < TOTAL_FRAMES; i += 4) if (!queue.includes(i)) queue.push(i);
   for (let i = 0; i < TOTAL_FRAMES; i += 2) if (!queue.includes(i)) queue.push(i);
   for (let i = 0; i < TOTAL_FRAMES; i++) if (!queue.includes(i)) queue.push(i);
 
   let qIdx = 0;
+  let preloadStarted = false;
   function processQueue() {
     if (qIdx >= queue.length) return;
-    const batch = queue.slice(qIdx, qIdx + 10);
-    qIdx += 10;
+    const batch = queue.slice(qIdx, qIdx + 4);
+    qIdx += 4;
     let loadedInBatch = 0;
     batch.forEach(idx => {
       loadFrame(idx, () => {
         loadedInBatch++;
         if (loadedInBatch === batch.length) {
-          setTimeout(processQueue, 15);
+          setTimeout(processQueue, 40);
         }
       });
     });
   }
-  setTimeout(processQueue, 100);
+  function startFoodPreload() {
+    if (preloadStarted) return;
+    preloadStarted = true;
+    processQueue();
+  }
+  if (typeof IntersectionObserver !== 'undefined') {
+    const obs = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) {
+        startFoodPreload();
+        obs.disconnect();
+      }
+    }, { rootMargin: '1200px 0px' });
+    obs.observe(section);
+  } else {
+    setTimeout(startFoodPreload, 400);
+  }
 
-  // Scroll Sync with Gentle Lerp for Slow, Cinematic Scrubbing
+  // Responsive Scroll Sync (on-demand RAF, pauses when settled)
   let targetFrame = 0;
   let currentFrame = 0;
+  let animRunning = false;
 
   function onScroll() {
     const rect = section.getBoundingClientRect();
+    if (rect.bottom < -window.innerHeight || rect.top > window.innerHeight * 2) return;
+    startFoodPreload();
     const span = Math.max(1, section.offsetHeight - window.innerHeight);
     const scrollWithin = -rect.top;
     const prog = Math.min(1, Math.max(0, scrollWithin / span));
@@ -20242,29 +20322,32 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 
     // Priority load nearby frames
     const center = Math.round(targetFrame);
-    for (let off = -8; off <= 8; off++) {
+    for (let off = -6; off <= 6; off++) {
       const f = center + off;
       if (f >= 0 && f < TOTAL_FRAMES && !frameLoaded[f]) {
         loadFrame(f);
       }
     }
+    if (!animRunning) {
+      animRunning = true;
+      requestAnimationFrame(animLoop);
+    }
   }
 
-  if (window.lenis) {
-    window.lenis.on('scroll', onScroll);
-  } else {
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   function animLoop() {
     const diff = targetFrame - currentFrame;
     if (Math.abs(diff) > 0.04) {
-      currentFrame += diff * 0.15;
+      currentFrame += diff * 0.38;
       renderFrameAt(currentFrame, false);
+      requestAnimationFrame(animLoop);
+    } else {
+      currentFrame = targetFrame;
+      renderFrameAt(currentFrame, false);
+      animRunning = false;
     }
-    requestAnimationFrame(animLoop);
   }
-  requestAnimationFrame(animLoop);
 
   // Click navigation for the Chapter Rail buttons
   railBtns.forEach(btn => {
@@ -20435,7 +20518,8 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = window.innerWidth <= 900;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
     const w = Math.round(rect.width * dpr);
     const h = Math.round(rect.height * dpr);
     if (canvas.width !== w || canvas.height !== h) {
@@ -20543,33 +20627,47 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     if (timelineFill) timelineFill.style.width = `${progPct.toFixed(1)}%`;
   }
 
-  // Preload first 24 frames immediately
-  for (let i = 0; i < 24; i++) {
-    loadFrame(i);
-  }
+  // Load frame 0 immediately; defer remaining 299 frames until section nears viewport
   loadFrame(0).then(img => {
     resizeCanvas();
     if (img) drawFrame(img);
     applyStepTheme(STEPS[0]);
   });
 
-  // Fast background parallel loading in batches of 16
-  let preloadCursor = 24;
+  // Gentle background loading in batches of 6 (triggered lazily via IntersectionObserver)
+  let preloadCursor = 1;
+  let preloadStarted = false;
   function preloadWorker() {
     if (preloadCursor >= TOTAL_FRAMES) return;
     const batch = [];
-    for (let b = 0; b < 16 && preloadCursor < TOTAL_FRAMES; b++, preloadCursor++) {
+    for (let b = 0; b < 6 && preloadCursor < TOTAL_FRAMES; b++, preloadCursor++) {
       batch.push(loadFrame(preloadCursor));
     }
     Promise.all(batch).then(() => {
-      setTimeout(preloadWorker, 15);
+      setTimeout(preloadWorker, 40);
     });
   }
-  setTimeout(preloadWorker, 60);
+  function startJourneyPreload() {
+    if (preloadStarted) return;
+    preloadStarted = true;
+    preloadWorker();
+  }
+  if (typeof IntersectionObserver !== 'undefined') {
+    const obs = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) {
+        startJourneyPreload();
+        obs.disconnect();
+      }
+    }, { rootMargin: '1200px 0px' });
+    obs.observe(section);
+  } else {
+    setTimeout(startJourneyPreload, 600);
+  }
 
-  // Snappy, Butter-Smooth Scroll Tracking
+  // Responsive Scroll Tracking (on-demand RAF, pauses when settled)
   let targetFrame = 0;
   let currentFrame = 0;
+  let animRunning = false;
 
   function calculateTargetFrame() {
     if (!section) return 0;
@@ -20582,25 +20680,30 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   }
 
   function onScroll() {
+    const rect = section.getBoundingClientRect();
+    if (rect.bottom < -window.innerHeight || rect.top > window.innerHeight * 2) return;
+    startJourneyPreload();
     targetFrame = calculateTargetFrame();
+    if (!animRunning) {
+      animRunning = true;
+      requestAnimationFrame(animLoop);
+    }
   }
 
-  if (window.lenis) {
-    window.lenis.on('scroll', onScroll);
-  } else {
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Slow, Silky-Smooth Cinema Playback Lerp Loop (Gentle 0.09 factor)
   function animLoop() {
     const diff = targetFrame - currentFrame;
-    if (Math.abs(diff) > 0.01) {
-      currentFrame += diff * 0.14;
+    if (Math.abs(diff) > 0.04) {
+      currentFrame += diff * 0.38;
       renderFrameAt(currentFrame);
+      requestAnimationFrame(animLoop);
+    } else {
+      currentFrame = targetFrame;
+      renderFrameAt(currentFrame);
+      animRunning = false;
     }
-    requestAnimationFrame(animLoop);
   }
-  requestAnimationFrame(animLoop);
 
   // Chapter Rail Buttons Click Navigation
   railBtns.forEach(btn => {
