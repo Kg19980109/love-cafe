@@ -980,7 +980,7 @@ body.locked{overflow:hidden;height:100svh}
 
 /* Hero Section Container */
 #scene {
-  height: 310vh !important;
+  height: 380vh !important;
   position: relative;
   z-index: 0;
   background: linear-gradient(180deg, #ecb7b3 0%, #f1bebb 18%, #f7ceca 42%, #fddbd9 68%, #f8d4cf 85%, #f0c5bf 100%) !important;
@@ -3280,7 +3280,7 @@ body.locked .sd {
 
 /* 2. Relaxed, Unhurried Scroll Pacing for Hero 3D Box Experience */
 #scene {
-  height: 310vh !important;
+  height: 380vh !important;
   position: relative !important;
   z-index: 1 !important;
   background: linear-gradient(180deg, #ecb7b3 0%, #f1bebb 18%, #f7ceca 42%, #fddbd9 68%, #f8d4cf 85%, #f0c5bf 100%) !important;
@@ -3311,7 +3311,7 @@ body.locked .sd {
    ========================================================================== */
 
 .ps {
-  height: 445vh !important;
+  height: 540vh !important;
   position: relative !important;
   z-index: 5 !important;
   margin-top: -36px !important;
@@ -6229,7 +6229,7 @@ body.locked .sd {
 
 /* 2. Hero Section Atmosphere */
 #scene {
-  height: 310vh !important;
+  height: 380vh !important;
   position: relative !important;
   z-index: 1 !important;
   background: radial-gradient(circle at 68% 45%, #fedbe0 0%, #fbd1d8 35%, #f7bcc5 70%, #efabb6 100%) !important;
@@ -8357,7 +8357,7 @@ body.locked .sd {
    ENHANCED ATTRACTIVE & EYE-CATCHY FOOD FRAME-BY-FRAME SHOWCASE STYLES
    ========================================================================== */
 .food-frames-showcase {
-  height: 490vh !important;
+  height: 540vh !important;
   position: relative !important;
   z-index: 2 !important;
   background: #fcdfe4;
@@ -14986,15 +14986,15 @@ html {
     overflow-x: clip !important;
     overscroll-behavior-y: none;
   }
-  /* Calibrated mobile scroll runways so every animated section feels consistent */
+  /* Calibrated mobile scroll runways so every animated section feels consistent and transition videos play clearly */
   #scene {
-    height: 370vh !important;
+    height: 420vh !important;
   }
   .food-frames-showcase {
-    height: 500vh !important;
+    height: 560vh !important;
   }
   .ps {
-    height: 520vh !important;
+    height: 580vh !important;
   }
   /* Hide oversized background watermark letters on mobile */
   .ff-watermark,
@@ -18741,7 +18741,7 @@ function sceneLoop() {
     cur = target;
     isTicking = false;
   } else {
-    cur += diff * 0.32;
+    cur += diff * 0.24;
     isTicking = true;
     requestAnimationFrame(sceneLoop);
   }
@@ -19116,8 +19116,8 @@ function plateauP(rawP, numSlides) {
   const k = Math.floor(rawP);
   const u = rawP - k; // fractional part in [0, 1)
   
-  // Dwell ratio: 0.54 dwell (steady pop-up focus), 0.46 smooth pop transition
-  const dwell = 0.54;
+  // Dwell ratio: 0.48 dwell (steady pop-up focus), 0.52 smooth pop transition
+  const dwell = 0.48;
   if (u < dwell) {
     // Subtle breathing micro-drift
     return k + (u / dwell) * 0.04;
@@ -19457,7 +19457,7 @@ function mainLoop() {
   const ts = fastProg(geoCache.psTop, geoCache.psHeight);
 
   sm.o = to;
-  sm.s += (ts - sm.s) * 0.22;
+  sm.s += (ts - sm.s) * 0.18;
 
   if (nearFlavours && Math.abs(sm.o - lastRenderedO) > 0.0001) {
     lastRenderedO = sm.o;
@@ -20599,7 +20599,7 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   function animLoop() {
     const diff = targetFrame - currentFrame;
     if (Math.abs(diff) > 0.04) {
-      currentFrame += diff * 0.24;
+      currentFrame += diff * 0.20;
       renderFrameAt(currentFrame, false);
       requestAnimationFrame(animLoop);
     } else {
