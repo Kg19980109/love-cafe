@@ -14998,21 +14998,45 @@ html {
     contain: layout style paint;
     transform: translateZ(0);
   }
-  /* Disable expensive backdrop-filter blur over 60fps animating canvases on mobile GPUs */
+  /* Disable expensive backdrop-filter blur over 60fps animating canvases & scrolling sections on mobile GPUs */
+  .nav,
+  .nav.scrolled,
+  .ib,
+  .mb,
   .ff-canvas-glass-badge,
   .ff-story-card,
   .ff-rail,
+  .ff-scrub-rail,
+  .ps-header-hud,
+  .ps-hud-tray,
+  .ps-rail,
+  .ps-rail-nav,
   .cj-story-card,
   .cj-glass-badge,
   .cj-rail,
+  .floating-download-btn,
+  .floating-scroll-arrow-btn,
   .sd,
-  .dock {
+  .dock,
+  .app-step-card,
+  .rev-card,
+  .wu-card,
+  .cin-card,
+  .cp-card {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+  .nav,
+  .nav.scrolled {
+    background: rgba(255, 224, 232, 0.94) !important;
+  }
   .ff-story-card,
   .cj-story-card {
-    background: rgba(255, 255, 255, 0.94) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+  }
+  .ps-rail,
+  .ff-scrub-rail {
+    background: rgba(255, 245, 248, 0.95) !important;
   }
 }
 /* ==========================================================================
@@ -15416,7 +15440,7 @@ html {
         <span class="t-seat-num">ROW F · SEAT 12</span>
       </div>
       <div class="ticket-cinema-brand">
-        <img src="assets/love_logo_transparent.png" alt="LOVE CAFE" style="height:28px; width:auto; display:block; margin-bottom:4px;">
+        <img src="assets/love_logo_transparent.webp" alt="LOVE CAFE" style="height:28px; width:auto; display:block; margin-bottom:4px;" decoding="async">
         <div>
           <b>PREMIER IN-CINEMA DINING</b>
           <small>Dolby Atmos Screen 1</small>
@@ -15513,7 +15537,7 @@ html {
 <div id="bar" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="LOVE CAFE - please taste me one time!">
-    <img src="assets/love_logo_vibrant.png" class="brand-logo-img" alt="LOVE CAFE - please taste me one time!">
+    <img src="assets/love_logo_vibrant.webp" class="brand-logo-img" alt="LOVE CAFE - please taste me one time!" decoding="async">
   </a>
 
   <nav class="nl" aria-label="Main Navigation">
@@ -15562,7 +15586,7 @@ html {
     <div class="menu-top">
       <div class="menu-brand-wrap">
         <a href="#top" class="menu-brand-link" aria-label="LOVE CAFE Home">
-          <img src="assets/love_logo_vibrant.png" class="brand-logo-img" alt="LOVE CAFE - please taste me one time!">
+          <img src="assets/love_logo_vibrant.webp" class="brand-logo-img" alt="LOVE CAFE - please taste me one time!" decoding="async">
         </a>
         <div class="menu-live-badge">
           <span class="mlb-pulse"></span>
@@ -16098,8 +16122,8 @@ html {
           <span class="sl-chip" data-ingredient="Buffalo Mozzarella">🍅 Buffalo Mozzarella</span>
         </div>
         <div class="sl-subtabs" data-slide="0">
-          <button type="button" class="sl-subtab active" data-img="assets/flavours/snack_burger.jpg" data-tag="🍔 Double Smash Burger · Melted Cheddar" data-dish="burger">🍔 Artisan Burgers</button>
-          <button type="button" class="sl-subtab" data-img="assets/flavours/snack_pizza.jpg" data-tag="🍕 Woodfired Pizza · Buffalo Mozzarella" data-dish="pizza">🍕 Woodfired Pizza</button>
+          <button type="button" class="sl-subtab active" data-img="assets/flavours/snack_burger.webp" data-tag="🍔 Double Smash Burger · Melted Cheddar" data-dish="burger">🍔 Artisan Burgers</button>
+          <button type="button" class="sl-subtab" data-img="assets/flavours/snack_pizza.webp" data-tag="🍕 Woodfired Pizza · Buffalo Mozzarella" data-dish="pizza">🍕 Woodfired Pizza</button>
         </div>
         <div class="sl-actions-row">
           <button type="button" class="sl-inspect-btn" data-open-modal="0" aria-label="Peek Secrets and Pairings for Burgers and Pizza">
@@ -16117,7 +16141,7 @@ html {
           <div class="pl-cinema-badge">⭐ CHEF SIGNATURE</div>
           <div class="orb"><span>🍔</span></div>
           <div class="orb o2"><span>🍕</span></div>
-          <img class="sl-hero-img" src="assets/flavours/snack_burger.jpg" alt="Artisan Brioche Smash Burger" loading="eager">
+          <img class="sl-hero-img" src="assets/flavours/snack_burger.webp" alt="Artisan Brioche Smash Burger" loading="eager" decoding="async">
           <div class="pl-tap-cue">
             <span>🔍</span>
             <span>Tap to Pop Details</span>
@@ -16142,8 +16166,8 @@ html {
           <span class="sl-chip" data-ingredient="Melted Provolone">🧀 Melted Provolone</span>
         </div>
         <div class="sl-subtabs" data-slide="1">
-          <button type="button" class="sl-subtab active" data-img="assets/flavours/snack_momo.jpg" data-tag="🥟 Steamed Hot Momos · Fiery Chutney" data-dish="momo">🥟 Steamed Momos</button>
-          <button type="button" class="sl-subtab" data-img="assets/flavours/snack_sandwich.jpg" data-tag="🥪 Toasted Panini · Herb Pesto" data-dish="panini">🥪 Toasted Panini</button>
+          <button type="button" class="sl-subtab active" data-img="assets/flavours/snack_momo.webp" data-tag="🥟 Steamed Hot Momos · Fiery Chutney" data-dish="momo">🥟 Steamed Momos</button>
+          <button type="button" class="sl-subtab" data-img="assets/flavours/snack_sandwich.webp" data-tag="🥪 Toasted Panini · Herb Pesto" data-dish="panini">🥪 Toasted Panini</button>
         </div>
         <div class="sl-actions-row">
           <button type="button" class="sl-inspect-btn" data-open-modal="1" aria-label="Peek Secrets and Pairings for Momos and Panini">
@@ -16161,7 +16185,7 @@ html {
           <div class="pl-cinema-badge">⭐ ARTISAN RECIPE</div>
           <div class="orb"><span>🥟</span></div>
           <div class="orb o2"><span>🥪</span></div>
-          <img class="sl-hero-img" src="assets/flavours/snack_momo.jpg" alt="Himalayan Steamed Momos" loading="eager">
+          <img class="sl-hero-img" src="assets/flavours/snack_momo.webp" alt="Himalayan Steamed Momos" loading="eager" decoding="async">
           <div class="pl-tap-cue">
             <span>🔍</span>
             <span>Tap to Pop Details</span>
@@ -16186,8 +16210,8 @@ html {
           <span class="sl-chip" data-ingredient="Sub-Zero Chill">❄️ Sub-Zero Chill</span>
         </div>
         <div class="sl-subtabs" data-slide="2">
-          <button type="button" class="sl-subtab active" data-img="assets/flavours/snack_boba.jpg" data-tag="🧋 Brown Sugar Boba · Tapioca Pearls" data-dish="boba">🧋 Brown Sugar Boba</button>
-          <button type="button" class="sl-subtab" data-img="assets/flavours/snack_iced_drinks.jpg" data-tag="🥤 Iced Cold Brew &amp; Citrus Cooler" data-dish="iced_refresh">🥤 Iced Craft Refresh</button>
+          <button type="button" class="sl-subtab active" data-img="assets/flavours/snack_boba.webp" data-tag="🧋 Brown Sugar Boba · Tapioca Pearls" data-dish="boba">🧋 Brown Sugar Boba</button>
+          <button type="button" class="sl-subtab" data-img="assets/flavours/snack_iced_drinks.webp" data-tag="🥤 Iced Cold Brew &amp; Citrus Cooler" data-dish="iced_refresh">🥤 Iced Craft Refresh</button>
         </div>
         <div class="sl-actions-row">
           <button type="button" class="sl-inspect-btn" data-open-modal="2" aria-label="Peek Secrets and Pairings for Boba and Drinks">
@@ -16205,7 +16229,7 @@ html {
           <div class="pl-cinema-badge">⭐ SUB-ZERO 2°C</div>
           <div class="orb"><span>🧋</span></div>
           <div class="orb o2"><span>🥤</span></div>
-          <img class="sl-hero-img" src="assets/flavours/snack_boba.jpg" alt="Tiger Brown Sugar Boba Milk Tea" loading="eager">
+          <img class="sl-hero-img" src="assets/flavours/snack_boba.webp" alt="Tiger Brown Sugar Boba Milk Tea" loading="eager" decoding="async">
           <div class="pl-tap-cue">
             <span>🔍</span>
             <span>Tap to Pop Details</span>
@@ -16246,7 +16270,7 @@ html {
           <div class="pl-cinema-badge">⭐ PIPING HOT</div>
           <div class="orb"><span>🍟</span></div>
           <div class="orb o2"><span>🍗</span></div>
-          <img class="sl-hero-img" src="assets/flavours/snack_fries.jpg" alt="Golden French Fries and Crispy Nuggets" loading="eager">
+          <img class="sl-hero-img" src="assets/flavours/snack_fries.webp" alt="Golden French Fries and Crispy Nuggets" loading="eager" decoding="async">
           <div class="pl-tap-cue">
             <span>🔍</span>
             <span>Tap to Pop Details</span>
@@ -16287,7 +16311,7 @@ html {
           <div class="pl-cinema-badge">⭐ #1 BESTSELLER</div>
           <div class="orb"><span>🍿</span></div>
           <div class="orb o2"><span>✨</span></div>
-          <img class="sl-hero-img" src="assets/flavours/snack_popcorn.jpg" alt="Golden Cinema Butter Popcorn" loading="eager">
+          <img class="sl-hero-img" src="assets/flavours/snack_popcorn.webp" alt="Golden Cinema Butter Popcorn" loading="eager" decoding="async">
           <div class="pl-tap-cue">
             <span>🔍</span>
             <span>Tap to Pop Details</span>
@@ -16328,7 +16352,7 @@ html {
           <div class="pl-cinema-badge">⭐ MESS-FREE</div>
           <div class="orb"><span>🌭</span></div>
           <div class="orb o2"><span>🌯</span></div>
-          <img class="sl-hero-img" src="assets/flavours/snack_hotdog_wrap.jpg" alt="Gourmet Grilled Hot Dog and Artisan Wraps" loading="eager">
+          <img class="sl-hero-img" src="assets/flavours/snack_hotdog_wrap.webp" alt="Gourmet Grilled Hot Dog and Artisan Wraps" loading="eager" decoding="async">
           <div class="pl-tap-cue">
             <span>🔍</span>
             <span>Tap to Pop Details</span>
@@ -16369,7 +16393,7 @@ html {
           <div class="pl-cinema-badge">⭐ WARM DESSERT</div>
           <div class="orb"><span>🍫</span></div>
           <div class="orb o2"><span>🧇</span></div>
-          <img class="sl-hero-img" src="assets/flavours/snack_dessert.jpg" alt="Decadent Chocolate Fudge Brownie and Belgian Waffle" loading="eager">
+          <img class="sl-hero-img" src="assets/flavours/snack_dessert.webp" alt="Decadent Chocolate Fudge Brownie and Belgian Waffle" loading="eager" decoding="async">
           <div class="pl-tap-cue">
             <span>🔍</span>
             <span>Tap to Pop Details</span>
@@ -16407,10 +16431,10 @@ html {
           <div style="font-family:var(--disp);font-size:11.5px;font-weight:900;color:#e6195a;margin-top:8px;">📲 DOWNLOAD APP NOW TO ORDER TO YOUR SEAT:</div>
           <div class="sl-stores-row" style="margin-top:6px;">
             <a href="#get" class="sl-store-pill" data-play aria-label="Google Play">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" width="120" height="36">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" width="120" height="36" decoding="async">
             </a>
             <a href="#get" class="sl-store-pill" data-ios aria-label="App Store">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" width="108" height="36">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store" width="108" height="36" decoding="async">
             </a>
           </div>
         </div>
@@ -16421,7 +16445,7 @@ html {
           <div class="pl-cinema-badge">⭐ ULTIMATE FEAST</div>
           <div class="orb"><span>🎬</span></div>
           <div class="orb o2"><span>🍿</span></div>
-          <img class="sl-hero-img" src="assets/flavours/snack_combo_feast.jpg" alt="Ultimate Movie Night Combo Feast Spread" loading="eager">
+          <img class="sl-hero-img" src="assets/flavours/snack_combo_feast.webp" alt="Ultimate Movie Night Combo Feast Spread" loading="eager" decoding="async">
           <div class="pl-tap-cue">
             <span>🔍</span>
             <span>Tap to Pop Details</span>
@@ -16454,7 +16478,7 @@ html {
       <button type="button" class="food-modal-close" id="foodModalClose" aria-label="Close food details">✕</button>
       <div class="food-modal-grid">
         <div class="food-modal-visual">
-          <img id="foodModalImg" src="assets/flavours/snack_burger.jpg" alt="Dish Preview">
+          <img id="foodModalImg" src="assets/flavours/snack_burger.webp" alt="Dish Preview" decoding="async">
           <span class="food-modal-badge" id="foodModalBadge">⭐ KITCHEN FRESH</span>
         </div>
         <div class="food-modal-info">
@@ -16528,7 +16552,7 @@ html {
           <span class="lc-info-tag">Scan QR</span>
         </div>
         <div class="lc-info-art">
-          <img src="assets/step1_scan_qr.jpg" alt="Scan the QR code on your cinema seat armrest" loading="lazy">
+          <img src="assets/step1_scan_qr.webp" alt="Scan the QR code on your cinema seat armrest" loading="eager" decoding="async">
         </div>
         <h3>Scan Seat QR</h3>
         <p>Scan the QR sticker on your cinema seat armrest.</p>
@@ -16541,7 +16565,7 @@ html {
           <span class="lc-info-tag">Get App</span>
         </div>
         <div class="lc-info-art">
-          <img src="assets/step2_download_app.jpg" alt="Download the Love Cafe app" loading="lazy">
+          <img src="assets/step2_download_app.webp" alt="Download the Love Cafe app" loading="eager" decoding="async">
         </div>
         <h3>Download App</h3>
         <p>Open or install the Love Cafe app in seconds.</p>
@@ -16554,7 +16578,7 @@ html {
           <span class="lc-info-tag">Order</span>
         </div>
         <div class="lc-info-art">
-          <img src="assets/step3_order_food.jpg" alt="Order burgers, pizza, popcorn, momos, and boba" loading="lazy">
+          <img src="assets/step3_order_food.webp" alt="Order burgers, pizza, popcorn, momos, and boba" loading="eager" decoding="async">
         </div>
         <h3>Order Food</h3>
         <p>Pick fresh burgers, pizza, popcorn &amp; drinks in 1 tap.</p>
@@ -16567,7 +16591,7 @@ html {
           <span class="lc-info-tag">~10 Mins</span>
         </div>
         <div class="lc-info-art">
-          <img src="assets/step4_seat_delivery.jpg" alt="Get hot food delivered directly to your cinema seat" loading="lazy">
+          <img src="assets/step4_seat_delivery.webp" alt="Get hot food delivered directly to your cinema seat" loading="eager" decoding="async">
         </div>
         <h3>Get at Your Seat</h3>
         <p>Delivered hot directly to your seat—no queues!</p>
@@ -16628,7 +16652,7 @@ html {
             <span class="ps-shot-tag">Instant</span>
           </div>
           <div class="ps-shot-frame">
-            <img src="assets/app_screen_home.png" alt="Love Cafe Home Screen - Seat QR Sync" loading="lazy">
+            <img src="assets/app_screen_home.webp" alt="Love Cafe Home Screen - Seat QR Sync" loading="eager" decoding="async">
           </div>
           <div class="ps-shot-caption">
             <b>Scan &amp; Sync Seat</b>
@@ -16642,7 +16666,7 @@ html {
             <span class="ps-shot-tag">4.9★ Menu</span>
           </div>
           <div class="ps-shot-frame">
-            <img src="assets/app_screen_menu.png" alt="Love Cafe Gourmet Cinema Menu" loading="lazy">
+            <img src="assets/app_screen_menu.webp" alt="Love Cafe Gourmet Cinema Menu" loading="eager" decoding="async">
           </div>
           <div class="ps-shot-caption">
             <b>Pick Hot Snacks</b>
@@ -16656,7 +16680,7 @@ html {
             <span class="ps-shot-tag">~10m Drop</span>
           </div>
           <div class="ps-shot-frame">
-            <img src="assets/app_screen_cart.png" alt="Love Cafe 1-Tap Checkout" loading="lazy">
+            <img src="assets/app_screen_cart.webp" alt="Love Cafe 1-Tap Checkout" loading="eager" decoding="async">
           </div>
           <div class="ps-shot-caption">
             <b>Silent Seat Delivery</b>
@@ -16694,7 +16718,7 @@ html {
     <!-- Section Header Block -->
     <div class="cinemas-header-block">
       <div class="cinema-tag-badge">
-        <img src="assets/love_logo_dark_cinema.png" alt="LOVE" style="height:15px; width:auto; vertical-align:middle; margin-right:4px;"> COMING TO A SCREEN NEAR YOU
+        <img src="assets/love_logo_dark_cinema.webp" alt="LOVE" style="height:15px; width:auto; vertical-align:middle; margin-right:4px;" decoding="async"> COMING TO A SCREEN NEAR YOU
       </div>
       <h2 class="cinemas-title-head">
         Find your cinema.<br>
@@ -16744,7 +16768,7 @@ html {
         <!-- 1. Atindra Multiplex (Barrackpore, WB) -->
         <div class="cinema-location-card" data-city="west-bengal" data-name="atindra multiplex 91 ghoshpara rd das bari barrackpore west bengal 700120">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_hall.jpg" alt="Atindra Multiplex, Barrackpore" loading="lazy">
+            <img src="assets/showcase/cinema_clean_hall.webp" alt="Atindra Multiplex, Barrackpore" loading="eager" decoding="async">
             <span class="card-region-badge">📍 West Bengal</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -16776,7 +16800,7 @@ html {
         <!-- 2. Cinema Hut (Chandannagar, WB) -->
         <div class="cinema-location-card" data-city="west-bengal" data-name="cinema hut v969+6pp barabazar chandannagar hooghly west bengal 712136">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_recliners.jpg" alt="Cinema Hut, Chandannagar" loading="lazy">
+            <img src="assets/showcase/cinema_clean_recliners.webp" alt="Cinema Hut, Chandannagar" loading="eager" decoding="async">
             <span class="card-region-badge">📍 West Bengal</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -16808,7 +16832,7 @@ html {
         <!-- 3. Sushama Cinema (Sheoraphuli, Kolkata, WB) -->
         <div class="cinema-location-card" data-city="west-bengal" data-name="sushama cinema q8gg+p58 grand trunk rd sheoraphuli kolkata hooghly west bengal 712223">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_auditorium.jpg" alt="Sushama Cinema, Sheoraphuli" loading="lazy">
+            <img src="assets/showcase/cinema_clean_auditorium.webp" alt="Sushama Cinema, Sheoraphuli" loading="eager" decoding="async">
             <span class="card-region-badge">📍 West Bengal</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -16840,7 +16864,7 @@ html {
         <!-- 4. Rupmandir Cinema (Belghoria, Kolkata, WB) -->
         <div class="cinema-location-card" data-city="west-bengal" data-name="rupmandir cinema 40 indrapuri beehive garden belghoria kolkata west bengal 700056">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_facade.jpg" alt="Rupmandir Cinema, Belghoria" loading="lazy">
+            <img src="assets/showcase/cinema_clean_facade.webp" alt="Rupmandir Cinema, Belghoria" loading="eager" decoding="async">
             <span class="card-region-badge">📍 West Bengal</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -16872,7 +16896,7 @@ html {
         <!-- 5. Rathindra Multiplex (Sodepur, Kolkata, WB) -->
         <div class="cinema-location-card" data-city="west-bengal" data-name="rathindra multiplex rathindra cinema hall 38 41 rn ave block-d/32 no 2 deshabondhu nagar sodepur kolkata khardaha west bengal 700110">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_hall.jpg" alt="Rathindra Multiplex, Sodepur" loading="lazy">
+            <img src="assets/showcase/cinema_clean_hall.webp" alt="Rathindra Multiplex, Sodepur" loading="eager" decoding="async">
             <span class="card-region-badge">📍 West Bengal</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -16904,7 +16928,7 @@ html {
         <!-- 6. Ambica Palace Multiplex (Ghorasahan, Bihar) -->
         <div class="cinema-location-card" data-city="bihar" data-name="ambica palace multiplex ghorasahan bihar 845303">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_recliners.jpg" alt="Ambica Palace Multiplex, Ghorasahan" loading="lazy">
+            <img src="assets/showcase/cinema_clean_recliners.webp" alt="Ambica Palace Multiplex, Ghorasahan" loading="eager" decoding="async">
             <span class="card-region-badge">📍 Bihar</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -16936,7 +16960,7 @@ html {
         <!-- 7. Sarswati Talkies (Gopalganj, Bihar) -->
         <div class="cinema-location-card" data-city="bihar" data-name="sarswati talkies yadavpur rd ward 7 gopalganj bihar 841428">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_auditorium.jpg" alt="Sarswati Talkies, Gopalganj" loading="lazy">
+            <img src="assets/showcase/cinema_clean_auditorium.webp" alt="Sarswati Talkies, Gopalganj" loading="eager" decoding="async">
             <span class="card-region-badge">📍 Bihar</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -16968,7 +16992,7 @@ html {
         <!-- 8. Lal Talkies (Chanpatia, Bihar) -->
         <div class="cinema-location-card" data-city="bihar" data-name="lal talkies chanpatia west champaran bihar 845449">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_facade.jpg" alt="Lal Talkies, Chanpatia" loading="lazy">
+            <img src="assets/showcase/cinema_clean_facade.webp" alt="Lal Talkies, Chanpatia" loading="eager" decoding="async">
             <span class="card-region-badge">📍 Bihar</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -17000,7 +17024,7 @@ html {
         <!-- 9. Mukta A2 Cinemas (Dalsinghsarai, Bihar) -->
         <div class="cinema-location-card" data-city="bihar" data-name="mukta a2 cinemas near daini chowk dalsinghsarai pagra samastipur bihar 848114">
           <div class="card-thumb-wrap">
-            <img src="assets/showcase/cinema_clean_hall.jpg" alt="Mukta A2 Cinemas, Dalsinghsarai" loading="lazy">
+            <img src="assets/showcase/cinema_clean_hall.webp" alt="Mukta A2 Cinemas, Dalsinghsarai" loading="eager" decoding="async">
             <span class="card-region-badge">📍 Bihar</span>
             <span class="card-live-badge">🍿 Counter Active</span>
           </div>
@@ -17154,7 +17178,7 @@ html {
           </div>
           <div class="rev-graphic-pane">
             <div class="rev-graphic-ring">
-              <img src="assets/flavours/snack_burger.jpg" alt="Smash Burger" class="rev-graphic-img">
+              <img src="assets/flavours/snack_burger.webp" alt="Smash Burger" class="rev-graphic-img" decoding="async">
             </div>
             <span class="rev-snack-mini-lbl">🍔 Smash Burger</span>
           </div>
@@ -17188,7 +17212,7 @@ html {
           </div>
           <div class="rev-graphic-pane">
             <div class="rev-graphic-ring">
-              <img src="assets/flavours/snack_popcorn.jpg" alt="Caramel Popcorn" class="rev-graphic-img">
+              <img src="assets/flavours/snack_popcorn.webp" alt="Caramel Popcorn" class="rev-graphic-img" decoding="async">
             </div>
             <span class="rev-snack-mini-lbl">🍿 Truffle Popcorn</span>
           </div>
@@ -17222,7 +17246,7 @@ html {
           </div>
           <div class="rev-graphic-pane">
             <div class="rev-graphic-ring">
-              <img src="assets/flavours/snack_pizza.jpg" alt="Woodfired Pizza" class="rev-graphic-img">
+              <img src="assets/flavours/snack_pizza.webp" alt="Woodfired Pizza" class="rev-graphic-img" decoding="async">
             </div>
             <span class="rev-snack-mini-lbl">🍕 Artisan Pizza</span>
           </div>
@@ -17256,7 +17280,7 @@ html {
           </div>
           <div class="rev-graphic-pane">
             <div class="rev-graphic-ring">
-              <img src="assets/flavours/snack_fries.jpg" alt="Truffle Fries" class="rev-graphic-img">
+              <img src="assets/flavours/snack_fries.webp" alt="Truffle Fries" class="rev-graphic-img" decoding="async">
             </div>
             <span class="rev-snack-mini-lbl">🍟 Truffle Fries</span>
           </div>
@@ -17290,7 +17314,7 @@ html {
           </div>
           <div class="rev-graphic-pane">
             <div class="rev-graphic-ring">
-              <img src="assets/flavours/snack_iced_drinks.jpg" alt="Iced Drinks" class="rev-graphic-img">
+              <img src="assets/flavours/snack_iced_drinks.webp" alt="Iced Drinks" class="rev-graphic-img" decoding="async">
             </div>
             <span class="rev-snack-mini-lbl">🥤 Iced Craft Fizz</span>
           </div>
@@ -17374,7 +17398,7 @@ html {
           <div class="cp-card-sheen" aria-hidden="true"></div>
           <div class="cp-card-topbar">
             <div class="brand">
-              <img src="assets/love_logo_nav_twotone.png" alt="LOVE CAFE" class="cp-card-logo">
+              <img src="assets/love_logo_nav_twotone.webp" alt="LOVE CAFE" class="cp-card-logo" decoding="async">
             </div>
             <span class="cp-vip-pass-lbl">VIP PASS</span>
           </div>
@@ -17499,7 +17523,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_baskin_robbins.png" alt="Baskin Robbins" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_baskin_robbins.webp" alt="Baskin Robbins" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Baskin Robbins</h4>
@@ -17517,7 +17541,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_ccd.png" alt="Café Coffee Day" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_ccd.webp" alt="Café Coffee Day" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Café Coffee Day</h4>
@@ -17535,7 +17559,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_lavazza.png" alt="Lavazza" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_lavazza.webp" alt="Lavazza" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Lavazza</h4>
@@ -17553,7 +17577,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_nescafe.png" alt="Nescafé" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_nescafe.webp" alt="Nescafé" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Nescafé</h4>
@@ -17571,7 +17595,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_continental_coffee.png" alt="Continental Coffee" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_continental_coffee.webp" alt="Continental Coffee" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Continental Coffee</h4>
@@ -17589,7 +17613,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_cream_bell.png" alt="Cream Bell" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_cream_bell.webp" alt="Cream Bell" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Cream Bell</h4>
@@ -17607,7 +17631,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_modern.png" alt="Modern" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_modern.webp" alt="Modern" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Modern</h4>
@@ -17625,7 +17649,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_moreish.png" alt="Moreish" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_moreish.webp" alt="Moreish" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Moreish</h4>
@@ -17643,7 +17667,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_baskin_robbins.png" alt="Baskin Robbins" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_baskin_robbins.webp" alt="Baskin Robbins" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Baskin Robbins</h4>
@@ -17660,7 +17684,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_ccd.png" alt="Café Coffee Day" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_ccd.webp" alt="Café Coffee Day" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Café Coffee Day</h4>
@@ -17677,7 +17701,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_lavazza.png" alt="Lavazza" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_lavazza.webp" alt="Lavazza" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Lavazza</h4>
@@ -17694,7 +17718,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_nescafe.png" alt="Nescafé" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_nescafe.webp" alt="Nescafé" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Nescafé</h4>
@@ -17711,7 +17735,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_continental_coffee.png" alt="Continental Coffee" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_continental_coffee.webp" alt="Continental Coffee" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Continental Coffee</h4>
@@ -17728,7 +17752,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_cream_bell.png" alt="Cream Bell" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_cream_bell.webp" alt="Cream Bell" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Cream Bell</h4>
@@ -17745,7 +17769,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_modern.png" alt="Modern" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_modern.webp" alt="Modern" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Modern</h4>
@@ -17762,7 +17786,7 @@ html {
           </div>
           <div class="cell-main-content">
             <div class="cell-logo-badge">
-              <img src="assets/partners/partner_moreish.png" alt="Moreish" class="cell-logo-img" loading="lazy">
+              <img src="assets/partners/partner_moreish.webp" alt="Moreish" class="cell-logo-img" loading="eager" decoding="async">
             </div>
             <div class="cell-brand-info">
               <h4 class="cell-brand-name">Moreish</h4>
@@ -17854,7 +17878,7 @@ html {
       <!-- Card 1: Families -->
       <article class="wu-card wu-card-pink">
         <div class="wu-card-graphic-wrap">
-          <img src="assets/cartoons/why_family_cartoon.jpg" alt="Cartoon illustration of a happy family enjoying popcorn, pizza, and cold drinks in luxury cinema recliners" class="wu-card-img" loading="lazy">
+          <img src="assets/cartoons/why_family_cartoon.webp" alt="Cartoon illustration of a happy family enjoying popcorn, pizza, and cold drinks in luxury cinema recliners" class="wu-card-img" loading="eager" decoding="async">
           <div class="wu-bubble-tag">👨‍👩‍👧‍👦 FAMILY NIGHT</div>
         </div>
         <div class="wu-card-content">
@@ -17871,7 +17895,7 @@ html {
       <!-- Card 2: Couples / Date Night -->
       <article class="wu-card wu-card-gold">
         <div class="wu-card-graphic-wrap">
-          <img src="assets/cartoons/why_couple_cartoon.jpg" alt="Cartoon illustration of a couple enjoying gourmet smash burgers and iced drinks on a movie date" class="wu-card-img" loading="lazy">
+          <img src="assets/cartoons/why_couple_cartoon.webp" alt="Cartoon illustration of a couple enjoying gourmet smash burgers and iced drinks on a movie date" class="wu-card-img" loading="eager" decoding="async">
           <div class="wu-bubble-tag">💖 DATE NIGHT</div>
         </div>
         <div class="wu-card-content">
@@ -17888,7 +17912,7 @@ html {
       <!-- Card 3: Friends Hangout -->
       <article class="wu-card wu-card-violet">
         <div class="wu-card-graphic-wrap">
-          <img src="assets/cartoons/why_friends_cartoon.jpg" alt="Cartoon illustration of friends laughing and sharing cinema snacks in VIP recliners" class="wu-card-img" loading="lazy">
+          <img src="assets/cartoons/why_friends_cartoon.webp" alt="Cartoon illustration of friends laughing and sharing cinema snacks in VIP recliners" class="wu-card-img" loading="eager" decoding="async">
           <div class="wu-bubble-tag">🎉 SQUAD FEAST</div>
         </div>
         <div class="wu-card-content">
@@ -17905,7 +17929,7 @@ html {
       <!-- Card 4: Silent VIP Cloche Service -->
       <article class="wu-card wu-card-teal">
         <div class="wu-card-graphic-wrap">
-          <img src="assets/cartoons/why_vip_cartoon.jpg" alt="Cartoon illustration of a VIP hospitality server delivering a silver cloche meal tray to a cinema recliner" class="wu-card-img" loading="lazy">
+          <img src="assets/cartoons/why_vip_cartoon.webp" alt="Cartoon illustration of a VIP hospitality server delivering a silver cloche meal tray to a cinema recliner" class="wu-card-img" loading="eager" decoding="async">
           <div class="wu-bubble-tag">🛎️ VIP SERVICE</div>
         </div>
         <div class="wu-card-content">
@@ -18017,7 +18041,7 @@ html {
     <div class="fin-showcase-pane rv">
       <div class="fin-feast-card">
         <div class="fin-feast-img-wrap">
-          <img class="fin-feast-img" src="assets/showcase/cinema_feast_tray.jpg" alt="Luxury Love Cafe Cinema Feast Tray with Smash Burger, Woodfired Pizza, Butter Popcorn and Craft Soda" loading="lazy">
+          <img class="fin-feast-img" src="assets/showcase/cinema_feast_tray.webp" alt="Luxury Love Cafe Cinema Feast Tray with Smash Burger, Woodfired Pizza, Butter Popcorn and Craft Soda" loading="eager" decoding="async">
           <div class="fin-feast-overlay"></div>
           
           <!-- Floating VIP Badges -->
@@ -18051,7 +18075,7 @@ html {
       <!-- Col 1: Brand Info -->
       <div class="footer-brand-col">
         <a class="footer-brand-logo" href="#top" aria-label="LOVE CAFE Home">
-          <img src="assets/love_logo_vibrant.png" class="footer-logo-img" alt="LOVE CAFE - please taste me one time!">
+          <img src="assets/love_logo_vibrant.webp" class="footer-logo-img" alt="LOVE CAFE - please taste me one time!" decoding="async">
         </a>
         <p class="footer-slogan-desc">
           Good food · Great movies · Delivered directly to your cinema recliner across 50+ luxury screens at PVR, INOX &amp; Cinepolis.
@@ -18554,73 +18578,140 @@ function drawFrame(idx) {
   ctx.drawImage(im, 0, 0, cv.width, cv.height);
 }
 
+const HERO_MAX_CONCURRENT = 6;
+let heroInFlight = 0;
+let heroPriorityQueue = [];
+const heroInPriority = new Uint8Array(TOTAL_FRAMES);
+const heroBgQueue = [];
+let heroBgIdx = 0;
+let heroBgStarted = false;
+const heroFrameLoading = new Uint8Array(TOTAL_FRAMES);
+
 function loadFrame(idx, onComplete) {
-  if (frameImages[idx]) {
-    if (frameLoaded[idx] && onComplete) onComplete(idx);
+  if (idx < 0 || idx >= TOTAL_FRAMES) {
+    if (onComplete) onComplete(idx);
     return;
   }
+  if (frameLoaded[idx]) {
+    if (onComplete) onComplete(idx);
+    return;
+  }
+  if (heroFrameLoading[idx]) return;
+  heroFrameLoading[idx] = 1;
+  heroInFlight++;
   const img = new Image();
+  img.decoding = 'async';
   frameImages[idx] = img;
+  const finish = () => {
+    heroFrameLoading[idx] = 0;
+    heroInFlight = Math.max(0, heroInFlight - 1);
+    pumpHeroQueues();
+  };
   img.onload = () => {
     frameLoaded[idx] = true;
     if (onComplete) onComplete(idx);
-    // If the newly loaded frame is the current frame or closer to current than lastDrawnFrame, redraw immediately!
     const targetF = currentRequestedFrame;
     if (idx === targetF || Math.abs(idx - targetF) < Math.abs(lastDrawnFrame - targetF)) {
       drawFrame(targetF);
     }
+    finish();
   };
   img.onerror = () => {
-    // If WebP fails for any reason, seamlessly fallback to PNG
     if (!img.src.endsWith('.png')) {
       img.src = getFrameSrc(idx, 'png');
+    } else {
+      finish();
     }
   };
   img.src = getFrameSrc(idx, 'webp');
 }
 
-// Preload high-priority frames around active scrub position
-function prioritizeFramesAround(targetFrame) {
-  const windowRadius = 32;
-  const start = Math.max(0, targetFrame - 10);
-  const end = Math.min(TOTAL_FRAMES - 1, targetFrame + windowRadius);
-  for (let i = start; i <= end; i++) {
-    if (!frameImages[i]) {
-      loadFrame(i);
+function pumpHeroQueues() {
+  while (heroInFlight < HERO_MAX_CONCURRENT) {
+    let nextIdx = -1;
+    while (heroPriorityQueue.length) {
+      const cand = heroPriorityQueue.shift();
+      heroInPriority[cand] = 0;
+      if (!frameLoaded[cand] && !heroFrameLoading[cand]) {
+        nextIdx = cand;
+        break;
+      }
     }
+    if (nextIdx === -1 && heroBgStarted) {
+      while (heroBgIdx < heroBgQueue.length) {
+        const cand = heroBgQueue[heroBgIdx++];
+        if (!frameLoaded[cand] && !heroFrameLoading[cand]) {
+          nextIdx = cand;
+          break;
+        }
+      }
+    }
+    if (nextIdx === -1) break;
+    loadFrame(nextIdx);
   }
 }
 
+// Preload high-priority frames outward from active scrub position (concurrency-capped)
+function prioritizeFramesAround(targetFrame) {
+  heroPriorityQueue = [];
+  heroInPriority.fill(0);
+  const center = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(targetFrame)));
+  const maxRadius = 16;
+  for (let off = 0; off <= maxRadius; off++) {
+    if (off === 0) {
+      if (!frameLoaded[center] && !heroFrameLoading[center]) {
+        heroPriorityQueue.push(center);
+        heroInPriority[center] = 1;
+      }
+    } else {
+      const next = center + off;
+      if (next < TOTAL_FRAMES && !frameLoaded[next] && !heroFrameLoading[next] && !heroInPriority[next]) {
+        heroPriorityQueue.push(next);
+        heroInPriority[next] = 1;
+      }
+      const prev = center - off;
+      if (prev >= 0 && !frameLoaded[prev] && !heroFrameLoading[prev] && !heroInPriority[prev]) {
+        heroPriorityQueue.push(prev);
+        heroInPriority[prev] = 1;
+      }
+    }
+  }
+  pumpHeroQueues();
+}
+
 function initFramePreloader() {
-  // 1. Instantly load first frame for immediate initial view
+  // 1. Load frame 0 & final frame immediately for instant first paint & gate thumbnail
   loadFrame(0, () => {
     drawFrame(0);
   });
-  loadFrame(1);
-  loadFrame(2);
-
-  // 2. Load milestone anchor frames evenly spaced across timeline for fast scrubbing
-  for (let i = 0; i < TOTAL_FRAMES; i += 6) {
-    loadFrame(i);
-  }
   loadFrame(TOTAL_FRAMES - 1);
 
-  // 3. Gently stream remaining frames in small batches so mobile touch stays responsive
-  let nextIdx = 0;
-  function streamFrames() {
-    let count = 0;
-    while (nextIdx < TOTAL_FRAMES && count < 4) {
-      if (!frameImages[nextIdx]) {
-        loadFrame(nextIdx);
-        count++;
-      }
-      nextIdx++;
-    }
-    if (nextIdx < TOTAL_FRAMES) {
-      setTimeout(() => requestAnimationFrame(streamFrames), 40);
-    }
+  // 2. Build ordered background queue: anchors every 10 frames, then every 5, then remaining
+  const seen = new Uint8Array(TOTAL_FRAMES);
+  seen[0] = 1;
+  seen[TOTAL_FRAMES - 1] = 1;
+  for (let i = 0; i < TOTAL_FRAMES; i += 10) {
+    if (!seen[i]) { seen[i] = 1; heroBgQueue.push(i); }
   }
-  requestAnimationFrame(streamFrames);
+  for (let i = 0; i < TOTAL_FRAMES; i += 5) {
+    if (!seen[i]) { seen[i] = 1; heroBgQueue.push(i); }
+  }
+  for (let i = 0; i < TOTAL_FRAMES; i++) {
+    if (!seen[i]) { seen[i] = 1; heroBgQueue.push(i); }
+  }
+
+  // 3. Defer full hero streaming briefly so static page images (assets/*.webp) download FIRST
+  const startBg = () => {
+    if (heroBgStarted) return;
+    heroBgStarted = true;
+    pumpHeroQueues();
+  };
+  if (document.readyState === 'complete') {
+    setTimeout(startBg, 150);
+  } else {
+    window.addEventListener('load', () => setTimeout(startBg, 150), { once: true });
+    setTimeout(startBg, 900);
+  }
 }
 
 initFramePreloader();
@@ -18842,10 +18933,16 @@ const scrnEl = $('scrn');
 const howEl = $('how');
 const fillEl = $('fill');
 
+let cachedDocMaxScroll = 1;
+function refreshScrollFXMetrics() {
+  cachedDocMaxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+}
+window.addEventListener('resize', refreshScrollFXMetrics, { passive: true });
+window.addEventListener('load', refreshScrollFXMetrics, { passive: true });
+refreshScrollFXMetrics();
+
 function updateScrollFX() {
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const pg = (scrollY / maxScroll * 100) + '%';
-  const bar = $('bar');
+  const pg = Math.min(100, Math.max(0, (window.scrollY / cachedDocMaxScroll) * 100)).toFixed(2) + '%';
   if (bar) bar.style.width = pg;
 
   // Horizontal story track
@@ -18854,7 +18951,7 @@ function updateScrollFX() {
     trackEl.style.transform = `translateX(${-p * Math.max(0, trackEl.scrollWidth - innerWidth)}px)`;
   }
 
-    // Silky Smooth Cinema Screen Reveal
+  // Silky Smooth Cinema Screen Reveal
   if (screenEl && scrnEl) {
     const q = prog(screenEl);
     if (q > 0.06 && q < 0.94) {
@@ -18960,13 +19057,19 @@ let geoCache = {
 function updateGeoCache() {
   const f = $('flavours');
   const p = $('ps');
+  const sc = $('scene');
+  const g = $('get');
+  const ap = $('app');
   const psStickEl = p ? p.querySelector('.ps-stick') : null;
+  if (sc) { geoCache.sceneHeight = sc.offsetHeight; }
   if (f) { geoCache.flavoursTop = f.offsetTop; geoCache.flavoursHeight = f.offsetHeight; }
   if (p) {
     geoCache.psTop = p.offsetTop;
     geoCache.psHeight = p.offsetHeight;
     geoCache.psViewH = (psStickEl && psStickEl.offsetHeight) ? psStickEl.offsetHeight : window.innerHeight;
   }
+  if (ap) { geoCache.appTop = ap.offsetTop; geoCache.appHeight = ap.offsetHeight; }
+  if (g) { geoCache.getTop = g.offsetTop; }
   if (rg) { geoCache.rgWidth = rg.clientWidth; }
   const allSecs = [...document.querySelectorAll('.sd a')].map(a => document.querySelector(a.getAttribute('href')));
   geoCache.secsPositions = allSecs.map(s => s ? s.offsetTop : 0);
@@ -19419,18 +19522,25 @@ function updateNavActive() {
   sd.forEach((a, i) => a.classList.toggle('on', i === act));
 
   if (dock) {
-    const scHeight = $('scene') ? $('scene').offsetHeight : 0;
-    const getTop = $('get') ? $('get').offsetTop : 999999;
+    const scHeight = geoCache.sceneHeight || 0;
+    const getTop = geoCache.getTop || 999999;
     const inBetween = (sy > scHeight * 0.7) && (sy < getTop - innerHeight * 0.5);
     const inPs = (sy >= geoCache.psTop - 50) && (sy <= geoCache.psTop + geoCache.psHeight - 50);
     const inFlavours = (sy >= geoCache.flavoursTop - 50) && (sy <= geoCache.flavoursTop + geoCache.flavoursHeight - 50);
-    const appSec = $('app');
-    const inApp = appSec ? (sy >= appSec.offsetTop - 120 && sy <= appSec.offsetTop + appSec.offsetHeight - 80) : false;
+    const inApp = geoCache.appTop ? (sy >= geoCache.appTop - 120 && sy <= geoCache.appTop + (geoCache.appHeight || 0) - 80) : false;
     dock.classList.toggle('on', inBetween && !inPs && !inFlavours && !inApp);
   }
 }
 
-window.addEventListener('scroll', () => requestAnimationFrame(updateNavActive), { passive: true });
+let navActiveQueued = false;
+window.addEventListener('scroll', () => {
+  if (navActiveQueued) return;
+  navActiveQueued = true;
+  requestAnimationFrame(() => {
+    navActiveQueued = false;
+    updateNavActive();
+  });
+}, { passive: true });
 updateNavActive();
 
 // Silky smooth, on-demand animation loop for orbit and slides (pauses when off-screen or settled)
@@ -19507,7 +19617,7 @@ kickMainLoop();
       category: "GOURMET GRILL & WOODFIRED",
       title: "Brioche Smash Burger & Woodfired Pizza",
       badge: "🔥 CHEF SIGNATURE",
-      img: "assets/flavours/snack_burger.jpg",
+      img: "assets/flavours/snack_burger.webp",
       desc: "Fresh 100% Angus smash patty seared with crispy lacy edges, melted triple cheddar, caramelized onions and smoked truffle aioli on a toasted golden brioche bun. Paired with 48-hour fermented sourdough crust pizza with buffalo mozzarella.",
       ingredients: ["Brioche Bun", "100% Angus Patty", "Triple Aged Cheddar", "Caramelized Onions", "Truffle Aioli", "Sourdough Crust", "San Marzano Tomatoes", "Buffalo Mozzarella"],
       pairing: "Golden Sea Salt Crinkle Fries + Ice-Cold Craft Cinema Cola at 2°C",
@@ -19518,7 +19628,7 @@ kickMainLoop();
       category: "HIMALAYAN STEAM & ARTISAN DELI",
       title: "Steamed Himalayan Momos & Toasted Panini",
       badge: "★ ARTISAN RECIPE",
-      img: "assets/flavours/snack_momo.jpg",
+      img: "assets/flavours/snack_momo.webp",
       desc: "Delicate handcrafted pleated dumplings stuffed with savory minced seasoned fillings and fresh herbs, served with fiery roasted garlic-sesame chili chutney. Accompanied by artisan toasted panini pressed with melted provolone.",
       ingredients: ["Handcrafted Pleated Wrapper", "Juicy Minced Filling", "Spring Scallions", "Fiery Roasted Garlic Dip", "Artisan Sourdough", "Melted Provolone", "Sun-Dried Tomato Pesto"],
       pairing: "Tiger Brown Sugar Boba or Iced Cold Brew Coffee",
@@ -19529,7 +19639,7 @@ kickMainLoop();
       category: "VELVET SIPS & SUB-ZERO REFRESH",
       title: "Tiger Brown Sugar Boba Milk Tea",
       badge: "★ SUB-ZERO 2°C",
-      img: "assets/flavours/snack_boba.jpg",
+      img: "assets/flavours/snack_boba.webp",
       desc: "Slow-simmered dark brown sugar tapioca pearls swimming in fresh whole milk with dramatic tiger marble swirls, finished with a velvet cheese cream foam top and chilled crystal ice at 2°C.",
       ingredients: ["Slow-Simmered Tapioca Pearls", "Dark Brown Sugar Syrup", "Creamy Organic Milk", "Velvet Sea Salt Cream Cap", "2°C Crystal Ice"],
       pairing: "Hot Salted Caramel Popcorn & Golden Crinkle Fries",
@@ -19540,7 +19650,7 @@ kickMainLoop();
       category: "GOLDEN CRUNCH & SAVORY BITES",
       title: "Golden Crinkle Fries & Crispy Nuggets",
       badge: "★ PIPING HOT",
-      img: "assets/flavours/snack_fries.jpg",
+      img: "assets/flavours/snack_fries.webp",
       desc: "Double-fried crispy golden French fries tossed in sea salt flakes and house peri-peri spice dust, alongside tender buttermilk chicken nuggets with roasted garlic aioli and tangy BBQ dips.",
       ingredients: ["Russet Potato Fries", "Maldon Sea Salt Flakes", "Fiery Peri-Peri Dust", "Buttermilk Crispy Nuggets", "House Garlic Aioli", "Smoky BBQ Sauce"],
       pairing: "Gourmet Brioche Smash Burger & Craft Cinema Cola",
@@ -19551,7 +19661,7 @@ kickMainLoop();
       category: "CINEMA GOLDEN ESSENTIALS",
       title: "Golden Butter & Salted Caramel Popcorn",
       badge: "★ #1 BESTSELLER",
-      img: "assets/flavours/snack_popcorn.jpg",
+      img: "assets/flavours/snack_popcorn.webp",
       desc: "Signature jumbo butterfly corn freshly popped in pure coconut oil, drizzled with hot golden creamery butter, flaked sea salt, and kettle-glazed dark salted caramel.",
       ingredients: ["Jumbo Butterfly Corn", "Melted Creamery Butter", "Flaked Sea Salt", "Kettle Salted Caramel", "Zero Trans Fat"],
       pairing: "Ice-Cold Craft Cola or Tiger Brown Sugar Boba",
@@ -19562,7 +19672,7 @@ kickMainLoop();
       category: "HANDHELD CINEMA DELIGHTS",
       title: "Gourmet Brioche Hot Dogs & Toasted Wraps",
       badge: "★ MESS-FREE",
-      img: "assets/flavours/snack_hotdog_wrap.jpg",
+      img: "assets/flavours/snack_hotdog_wrap.webp",
       desc: "Artisan grilled smoked frankfurter cradled in a warm toasted brioche roll with sweet relish, caramelized onions, warm melted cheddar, and spiced whole grain mustard. Zero screen distraction.",
       ingredients: ["Smoked Artisan Sausage", "Toasted Brioche Bun", "Warm Cheddar Sauce", "Caramelized Sweet Onions", "Whole Grain Mustard", "Grilled Chicken Tortilla Wrap"],
       pairing: "Loaded Peri-Peri Fries & Citrus Iced Cooler",
@@ -19573,7 +19683,7 @@ kickMainLoop();
       category: "DECADENT SWEET TREATS",
       title: "Molten Chocolate Fudge Brownie & Belgian Waffle",
       badge: "★ WARM DESSERT",
-      img: "assets/flavours/snack_dessert.jpg",
+      img: "assets/flavours/snack_dessert.webp",
       desc: "Warm dark chocolate fudge brownie with a luscious molten ganache drip and sea salt crystals, served alongside crisp golden Belgian waffles drizzled with melted milk chocolate and fresh berries.",
       ingredients: ["70% Belgian Dark Chocolate", "Molten Fudge Ganache", "Flaky Sea Salt", "Golden Belgian Waffle", "Vanilla Cream Drizzle", "Fresh Berries"],
       pairing: "Hot Artisan Cappuccino or Chilled Iced Cold Brew",
@@ -19584,7 +19694,7 @@ kickMainLoop();
       category: "THE ULTIMATE CINEMA CLIMAX",
       title: "The Grand Recliner Feast Box",
       badge: "★ ULTIMATE FEAST",
-      img: "assets/flavours/snack_combo_feast.jpg",
+      img: "assets/flavours/snack_combo_feast.webp",
       desc: "The complete cinema spread: overflowing butter popcorn tub, juicy double smash burger, golden seasoned crinkle fries, cold tiger brown sugar boba, and warm molten chocolate brownie. All in one luxury recliner tray.",
       ingredients: ["Butter Popcorn Tub", "Double Smash Burger", "Seasoned Crinkle Fries", "Tiger Brown Sugar Boba", "Molten Fudge Brownie", "VIP Cinema Tray"],
       pairing: "The complete blockbuster movie dining experience",
@@ -19597,37 +19707,37 @@ kickMainLoop();
   const SUB_VARIANTS = {
     pizza: {
       title: "Woodfired Sourdough Pizza",
-      img: "assets/flavours/snack_pizza.jpg",
+      img: "assets/flavours/snack_pizza.webp",
       badge: "★ 48H FERMENTED",
       desc: "48-hour naturally fermented sourdough crust with San Marzano tomato sauce, bubbly buffalo mozzarella, extra virgin olive oil, and fresh garden basil leaves. Crisp, airy, and light."
     },
     burger: {
       title: "Brioche Smash Burger",
-      img: "assets/flavours/snack_burger.jpg",
+      img: "assets/flavours/snack_burger.webp",
       badge: "🔥 CHEF SIGNATURE",
       desc: "Fresh 100% Angus smash patty seared with crispy lacy edges, melted triple cheddar, caramelized onions and smoked truffle aioli on a toasted golden brioche bun."
     },
     panini: {
       title: "Artisan Toasted Deli Panini",
-      img: "assets/flavours/snack_sandwich.jpg",
+      img: "assets/flavours/snack_sandwich.webp",
       badge: "★ TOASTED DELI",
       desc: "Triple-decker toasted artisan sourdough with melted provolone, roasted deli chicken, sun-dried tomato pesto, and crisp greens. Pressed hot with herb garlic butter."
     },
     momo: {
       title: "Steamed Himalayan Momos",
-      img: "assets/flavours/snack_momo.jpg",
+      img: "assets/flavours/snack_momo.webp",
       badge: "★ ARTISAN RECIPE",
       desc: "Delicate handcrafted pleated dumplings stuffed with savory minced seasoned fillings and fresh herbs, served with fiery roasted garlic-sesame chili chutney."
     },
     iced_refresh: {
       title: "Iced Cold Brew & Citrus Cooler",
-      img: "assets/flavours/snack_iced_drinks.jpg",
+      img: "assets/flavours/snack_iced_drinks.webp",
       badge: "★ 2°C CHILL",
       desc: "Single-origin slow-steeped cold brew coffee poured over clear crystal ice, paired with sparkling fresh citrus cooler infused with mint and pomegranate."
     },
     boba: {
       title: "Tiger Brown Sugar Boba Milk Tea",
-      img: "assets/flavours/snack_boba.jpg",
+      img: "assets/flavours/snack_boba.webp",
       badge: "★ SUB-ZERO 2°C",
       desc: "Slow-simmered dark brown sugar tapioca pearls swimming in fresh whole milk with dramatic tiger marble swirls, finished with a velvet cheese cream foam top."
     }
@@ -19936,7 +20046,7 @@ function handleReviewSubmit(e) {
         <p class="rev-text">${text}</p>
       </div>
       <div class="rev-food-ordered">
-        <img src="assets/flavours/snack_popcorn.jpg" alt="Fresh Popcorn" class="rev-food-thumb">
+        <img src="assets/flavours/snack_popcorn.webp" alt="Fresh Popcorn" class="rev-food-thumb" decoding="async">
         <div class="rev-food-details">
           <span class="rev-food-label">In-Seat Order</span>
           <span class="rev-food-name">Gourmet Cinema Combo · +100 CinePoints</span>
@@ -20158,50 +20268,64 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
    - Step Card Timeline Progress Indicator
    ========================================================================== */
 (function initAppShowcaseInteractiveController() {
+  const appSec = document.getElementById('app');
+  if (!appSec) return;
+  const cards = document.querySelectorAll('.app-step-card');
+  const screens = document.querySelectorAll('.app-screen-layer');
+  const pillText = document.getElementById('appPillText');
+  const timelineFill = document.getElementById('appStepTimelineFill');
+  let appTop = 0;
+  let appScrollable = 1;
+  let lastStep = -1;
+  let appTickQueued = false;
+
+  function cacheAppMetrics() {
+    const topOffset = 76;
+    appTop = appSec.offsetTop;
+    appScrollable = Math.max(1, appSec.offsetHeight - (window.innerHeight - topOffset));
+  }
+  window.addEventListener('resize', cacheAppMetrics, { passive: true });
+  window.addEventListener('load', cacheAppMetrics, { passive: true });
+  cacheAppMetrics();
+
   function updateAppOnScroll() {
-    const appSec = document.getElementById('app');
-    if (!appSec) return;
-    const rect = appSec.getBoundingClientRect();
-    const topOffset = 76; // header height
-    const totalScrollable = appSec.offsetHeight - (window.innerHeight - topOffset);
-    if (totalScrollable <= 0) return;
+    appTickQueued = false;
+    const topOffset = 76;
+    const sy = window.pageYOffset || document.documentElement.scrollTop;
+    const scrolledPx = sy + topOffset - appTop;
+    const progress = Math.max(0, Math.min(1, scrolledPx / appScrollable));
 
-    const scrolledPx = topOffset - rect.top;
-    const progress = Math.max(0, Math.min(1, scrolledPx / totalScrollable));
+    // Skip DOM writes when far outside #app
+    if (scrolledPx < -window.innerHeight && lastStep === 0) return;
+    if (scrolledPx > appScrollable + window.innerHeight && lastStep === 2) return;
 
-    let step = 0;
-    if (progress >= 0.66) {
-      step = 2;
-    } else if (progress >= 0.33) {
-      step = 1;
-    } else {
-      step = 0;
-    }
-
-    const cards = document.querySelectorAll('.app-step-card');
-    const screens = document.querySelectorAll('.app-screen-layer');
-    const pillText = document.getElementById('appPillText');
-    const timelineFill = document.getElementById('appStepTimelineFill');
-
-    cards.forEach((c, idx) => c.classList.toggle('active', idx === step));
-    screens.forEach((s, idx) => s.classList.toggle('active', idx === step));
+    const step = progress >= 0.66 ? 2 : (progress >= 0.33 ? 1 : 0);
 
     if (timelineFill) {
-      timelineFill.style.height = (progress * 100) + '%';
+      timelineFill.style.height = (progress * 100).toFixed(1) + '%';
     }
 
-    if (pillText) {
-      if (step === 0) pillText.innerHTML = 'Step 1: <b>Scan Seat QR &amp; Browse</b>';
-      else if (step === 1) pillText.innerHTML = 'Step 2: <b>Choose Chef-Crafted Treats</b>';
-      else if (step === 2) pillText.innerHTML = 'Step 3: <b>1-Tap In-Seat Drop (~10m)</b>';
+    if (step !== lastStep) {
+      lastStep = step;
+      cards.forEach((c, idx) => c.classList.toggle('active', idx === step));
+      screens.forEach((s, idx) => s.classList.toggle('active', idx === step));
+      if (pillText) {
+        if (step === 0) pillText.innerHTML = 'Step 1: <b>Scan Seat QR &amp; Browse</b>';
+        else if (step === 1) pillText.innerHTML = 'Step 2: <b>Choose Chef-Crafted Treats</b>';
+        else pillText.innerHTML = 'Step 3: <b>1-Tap In-Seat Drop (~10m)</b>';
+      }
     }
   }
 
-  window.addEventListener('scroll', updateAppOnScroll, { passive: true });
-  window.addEventListener('resize', updateAppOnScroll, { passive: true });
-  if (window.lenis) {
-    window.lenis.on('scroll', updateAppOnScroll);
+  function scheduleAppUpdate() {
+    if (appTickQueued) return;
+    appTickQueued = true;
+    requestAnimationFrame(updateAppOnScroll);
   }
+
+  window.addEventListener('scroll', scheduleAppUpdate, { passive: true });
+  window.addEventListener('resize', scheduleAppUpdate, { passive: true });
+  updateAppOnScroll();
 
   // Step cards click to smooth scroll into position
   document.querySelectorAll('.app-step-card').forEach(card => {
@@ -20786,20 +20910,28 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 // CARTOONY SCROLL PROGRESS RUNNER & TAB INTERACTION SYSTEM
 // ==========================================================================
 (function initRetroScrollAndAppTabs() {
-  // 1. Cartoony Top Scroll Runner
+  // 1. Cartoony Top Scroll Runner (cached docHeight + RAF)
   const progressFill = document.getElementById('retroScrollProgressFill');
   if (progressFill) {
-    function updateScrollRunner() {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight <= 0) {
-        progressFill.style.width = '0%';
-        return;
-      }
-      const scrolled = Math.max(0, Math.min(1, window.scrollY / docHeight));
-      progressFill.style.width = (scrolled * 100) + '%';
+    let cachedMax = 1;
+    let queued = false;
+    function refreshMax() {
+      cachedMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     }
-    window.addEventListener('scroll', updateScrollRunner, { passive: true });
-    window.addEventListener('resize', updateScrollRunner, { passive: true });
+    function updateScrollRunner() {
+      queued = false;
+      const scrolled = Math.max(0, Math.min(1, window.scrollY / cachedMax));
+      progressFill.style.width = (scrolled * 100).toFixed(2) + '%';
+    }
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(updateScrollRunner);
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', () => { refreshMax(); schedule(); }, { passive: true });
+    window.addEventListener('load', () => { refreshMax(); schedule(); }, { passive: true });
+    refreshMax();
     updateScrollRunner();
   }
 })();
@@ -20822,6 +20954,9 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   let thumbHeight = 40;
   let maxScroll = 1;
   let maxThumbTop = 1;
+  let sectionTops = [];
+  let lastTooltipName = '';
+  let syncQueued = false;
 
   const sections = [
     { id: 'scene', name: '3D Box' },
@@ -20841,12 +20976,8 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   function getActiveSectionName(sy) {
     const vh = window.innerHeight || 800;
     const midY = sy + vh * 0.45;
-    for (let i = sections.length - 1; i >= 0; i--) {
-      const el = document.getElementById(sections[i].id);
-      if (el) {
-        const top = el.offsetTop;
-        if (midY >= top) return sections[i].name;
-      }
+    for (let i = sectionTops.length - 1; i >= 0; i--) {
+      if (midY >= sectionTops[i].top) return sectionTops[i].name;
     }
     return 'Home';
   }
@@ -20862,37 +20993,54 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     maxScroll = Math.max(1, docHeight - winHeight);
     trackHeight = track.clientHeight;
     
-    // Proportional thumb height (clamped between 38px and 140px)
     thumbHeight = Math.max(38, Math.min(140, (winHeight / docHeight) * trackHeight));
     thumb.style.height = thumbHeight + 'px';
     maxThumbTop = Math.max(1, trackHeight - thumbHeight);
+
+    sectionTops = [];
+    for (let i = 0; i < sections.length; i++) {
+      const el = document.getElementById(sections[i].id);
+      if (el) sectionTops.push({ top: el.offsetTop, name: sections[i].name });
+    }
   }
 
   function syncThumbPosition() {
+    syncQueued = false;
     if (isDragging) return;
     const currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     const scrollFraction = Math.min(1, Math.max(0, currentScrollY / maxScroll));
     const thumbTop = scrollFraction * maxThumbTop;
-    thumb.style.transform = `translate(-50%, ${thumbTop}px)`;
+    thumb.style.transform = `translate(-50%, ${thumbTop.toFixed(1)}px)`;
     if (tooltip) {
-      tooltip.textContent = getActiveSectionName(currentScrollY);
+      const name = getActiveSectionName(currentScrollY);
+      if (name !== lastTooltipName) {
+        lastTooltipName = name;
+        tooltip.textContent = name;
+      }
     }
+  }
+
+  function scheduleSync() {
+    if (syncQueued) return;
+    syncQueued = true;
+    requestAnimationFrame(syncThumbPosition);
   }
 
   window.addEventListener('resize', () => {
     updateDimensions();
-    syncThumbPosition();
+    scheduleSync();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    updateDimensions();
+    scheduleSync();
   }, { passive: true });
 
-  window.addEventListener('scroll', syncThumbPosition, { passive: true });
-  if (window.lenis) {
-    window.lenis.on('scroll', syncThumbPosition);
-  }
+  window.addEventListener('scroll', scheduleSync, { passive: true });
 
   setTimeout(() => {
     updateDimensions();
     syncThumbPosition();
-  }, 100);
+  }, 150);
 
   function onPointerDown(e) {
     isDragging = true;
@@ -20922,7 +21070,7 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     const deltaY = clientY - startPointerY;
     const newThumbTop = Math.min(maxThumbTop, Math.max(0, startThumbTop + deltaY));
     
-    thumb.style.transform = `translate(-50%, ${newThumbTop}px)`;
+    thumb.style.transform = `translate(-50%, ${newThumbTop.toFixed(1)}px)`;
     
     const progress = newThumbTop / maxThumbTop;
     const targetScroll = progress * maxScroll;
@@ -20934,7 +21082,11 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     }
 
     if (tooltip) {
-      tooltip.textContent = getActiveSectionName(targetScroll);
+      const name = getActiveSectionName(targetScroll);
+      if (name !== lastTooltipName) {
+        lastTooltipName = name;
+        tooltip.textContent = name;
+      }
     }
 
     e.preventDefault();
@@ -20981,6 +21133,14 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 (function initFloatingDownloadButton() {
   const btn = document.getElementById('floatingDownloadBtn');
   if (!btn) return;
+  let cachedGetTop = 999999;
+  let lastHidden = false;
+  let queued = false;
+
+  function cacheGetTop() {
+    const getSec = document.getElementById('get');
+    cachedGetTop = getSec ? getSec.offsetTop : 999999;
+  }
 
   btn.addEventListener('click', (e) => {
     e.preventDefault();
@@ -20993,21 +21153,26 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   });
 
   function checkVisibility() {
-    const getSec = document.getElementById('get');
-    if (getSec) {
-      const rect = getSec.getBoundingClientRect();
-      if (rect.top <= (window.innerHeight || 800) * 0.7) {
-        btn.classList.add('hidden');
-        return;
-      }
+    queued = false;
+    const sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+    const vh = window.innerHeight || 800;
+    const shouldHide = (cachedGetTop - sy) <= vh * 0.7;
+    if (shouldHide !== lastHidden) {
+      lastHidden = shouldHide;
+      btn.classList.toggle('hidden', shouldHide);
     }
-    btn.classList.remove('hidden');
   }
 
-  window.addEventListener('scroll', checkVisibility, { passive: true });
-  if (window.lenis) {
-    window.lenis.on('scroll', checkVisibility);
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(checkVisibility);
   }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', () => { cacheGetTop(); schedule(); }, { passive: true });
+  window.addEventListener('load', () => { cacheGetTop(); schedule(); }, { passive: true });
+  cacheGetTop();
   checkVisibility();
 })();
 
@@ -21022,9 +21187,22 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   const titleEl = document.getElementById('fsabTitle');
   if (!btn) return;
 
-  let currentDirection = 'down'; // 'down' or 'up'
+  let currentDirection = 'down';
   let lastY = window.pageYOffset || document.documentElement.scrollTop;
-  const threshold = 6; // Fast responsive delta
+  let cachedMaxScroll = 1;
+  let cachedGetTop = 999999;
+  let queued = false;
+  const threshold = 6;
+
+  function cacheMetrics() {
+    const docHeight = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight
+    );
+    cachedMaxScroll = Math.max(1, docHeight - (window.innerHeight || 800));
+    const getSec = document.getElementById('get');
+    cachedGetTop = getSec ? getSec.offsetTop : 999999;
+  }
 
   function setDirection(dir) {
     if (currentDirection === dir) return;
@@ -21046,46 +21224,31 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     }
   }
 
-  function handleScroll(e) {
-    let y = window.pageYOffset || document.documentElement.scrollTop;
-    if (e && typeof e.scroll === 'number') {
-      y = e.scroll;
-    }
-    const docHeight = Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight
-    );
-    const winHeight = window.innerHeight || 800;
-    const maxScroll = docHeight - winHeight;
+  function handleScroll() {
+    queued = false;
+    const y = window.pageYOffset || document.documentElement.scrollTop;
+    const vh = window.innerHeight || 800;
 
-    // 1. If at very top (< 25px), point DOWN so user can click to go below
     if (y <= 25) {
       setDirection('down');
       lastY = y;
       return;
     }
 
-    // 2. If near bottom of page (within 240px of bottom or #get reached), point UP to hero
-    const getSec = document.getElementById('get');
-    const isNearBottom = (getSec && getSec.getBoundingClientRect().top <= winHeight * 0.75) || (y >= maxScroll - 240);
+    const isNearBottom = ((cachedGetTop - y) <= vh * 0.75) || (y >= cachedMaxScroll - 240);
 
     if (isNearBottom) {
       setDirection('up');
-    } else {
-      const lenisDir = e && typeof e.direction === 'number' ? e.direction : null;
-      if (lenisDir === 1) {
-        setDirection('down');
-      } else if (lenisDir === -1) {
-        setDirection('up');
-      } else if (Math.abs(y - lastY) >= threshold) {
-        if (y > lastY) {
-          setDirection('down');
-        } else {
-          setDirection('up');
-        }
-      }
+    } else if (Math.abs(y - lastY) >= threshold) {
+      setDirection(y > lastY ? 'down' : 'up');
     }
     lastY = y;
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(handleScroll);
   }
 
   btn.addEventListener('click', (e) => {
@@ -21106,10 +21269,10 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     }
   });
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  if (window.lenis) {
-    window.lenis.on('scroll', handleScroll);
-  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', () => { cacheMetrics(); schedule(); }, { passive: true });
+  window.addEventListener('load', () => { cacheMetrics(); schedule(); }, { passive: true });
+  cacheMetrics();
   handleScroll();
 })();
 
