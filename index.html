@@ -3311,7 +3311,7 @@ body.locked .sd {
    ========================================================================== */
 
 .ps {
-  height: 680vh !important;
+  height: 760vh !important;
   position: relative !important;
   z-index: 5 !important;
   margin-top: -36px !important;
@@ -3327,7 +3327,6 @@ body.locked .sd {
 
 @media (max-width: 860px) {
   .ps {
-    height: 370vh !important;
     border-radius: 32px 32px 0 0 !important;
   }
 }
@@ -3337,7 +3336,6 @@ body.locked .sd {
   top: 0 !important;
   height: 100vh !important;
   height: 100svh !important;
-  height: 100dvh !important;
   overflow: hidden !important;
   border-radius: 44px 44px 0 0 !important;
   background: 
@@ -8363,18 +8361,12 @@ body.locked .sd {
   background: #fcdfe4;
 }
 
-@media (max-width: 860px) {
-  .food-frames-showcase {
-    height: 395vh !important;
-  }
-}
-
 .ff-stick {
   position: sticky !important;
   top: 0 !important;
   width: 100% !important;
   height: 100vh !important;
-  height: 100dvh !important;
+  height: 100svh !important;
   overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
@@ -14991,10 +14983,10 @@ html {
     height: 420vh !important;
   }
   .food-frames-showcase {
-    height: 560vh !important;
+    height: 540vh !important;
   }
   .ps {
-    height: 720vh !important;
+    height: 820vh !important;
   }
   /* Hide oversized background watermark letters on mobile */
   .ff-watermark,
@@ -18968,18 +18960,27 @@ let geoCache = {
 function updateGeoCache() {
   const f = $('flavours');
   const p = $('ps');
+  const psStickEl = p ? p.querySelector('.ps-stick') : null;
   if (f) { geoCache.flavoursTop = f.offsetTop; geoCache.flavoursHeight = f.offsetHeight; }
-  if (p) { geoCache.psTop = p.offsetTop; geoCache.psHeight = p.offsetHeight; }
+  if (p) {
+    geoCache.psTop = p.offsetTop;
+    geoCache.psHeight = p.offsetHeight;
+    geoCache.psViewH = (psStickEl && psStickEl.offsetHeight) ? psStickEl.offsetHeight : window.innerHeight;
+  }
   if (rg) { geoCache.rgWidth = rg.clientWidth; }
   const allSecs = [...document.querySelectorAll('.sd a')].map(a => document.querySelector(a.getAttribute('href')));
   geoCache.secsPositions = allSecs.map(s => s ? s.offsetTop : 0);
 }
 window.addEventListener('resize', updateGeoCache, { passive: true });
+window.addEventListener('load', updateGeoCache, { passive: true });
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(updateGeoCache).catch(() => {});
+}
 updateGeoCache();
 
-function fastProg(top, height) {
+function fastProg(top, height, viewH) {
   const sy = window.pageYOffset || document.documentElement.scrollTop;
-  const maxSpan = Math.max(1, height - window.innerHeight);
+  const maxSpan = Math.max(1, height - (viewH || window.innerHeight));
   return clamp((sy - top) / maxSpan);
 }
 
@@ -19112,16 +19113,17 @@ function plateauP(rawP, numSlides) {
   const k = Math.floor(rawP);
   const u = rawP - k; // fractional part in [0, 1)
   
-  // Dwell ratio: 0.48 dwell (steady pop-up focus), 0.52 smooth pop transition
-  const dwell = 0.48;
+  // Balanced dwell (0.30) + wide transition (0.70) so slides never whip past at 2.77x speed
+  const dwell = 0.30;
   if (u < dwell) {
-    // Subtle breathing micro-drift
-    return k + (u / dwell) * 0.04;
+    // Calm micro-drift while resting on the dish
+    return k + (u / dwell) * 0.05;
   } else {
-    // Hermite cubic ease-in-out transition between pop items
+    // Blend linear + Hermite smoothstep to cap peak velocity (~1.7x instead of 2.77x)
     const t = (u - dwell) / (1 - dwell);
-    const eased = t * t * (3 - 2 * t);
-    return k + 0.04 + eased * 0.96;
+    const smooth = t * t * (3 - 2 * t);
+    const eased = 0.50 * t + 0.50 * smooth;
+    return k + 0.05 + eased * 0.95;
   }
 }
 
@@ -19131,7 +19133,7 @@ function scrollSlideToIndex(targetIdx) {
   const count = slides.length || 8;
   const clampedIdx = Math.max(0, Math.min(count - 1, targetIdx));
   const start = psEl.offsetTop;
-  const span = psEl.offsetHeight - window.innerHeight;
+  const span = psEl.offsetHeight - (geoCache.psViewH || window.innerHeight);
   // Center slide in its dwell zone
   const targetTop = start + (clampedIdx / Math.max(1, count - 1)) * span;
   if (window.lenis) {
@@ -19183,22 +19185,20 @@ function updateSlides() {
     }
   }
 
-  // 3D SCROLL POP-UP ENGINE (VERTICAL DEPTH & SCALE POP-IN, ZERO HORIZONTAL SLIDING)
+  // 3D SCROLL POP-UP ENGINE (SMOOTH, GROUNDED DEPTH & SCALE TRANSITIONS)
   slides.forEach((s, k) => {
     const d = P - k;
     const absD = Math.abs(d);
 
     if (absD >= 1.0) {
-      // Offscreen resting state (scaled down with depth)
+      // Offscreen resting state (subtle depth, never jarring)
       s.style.opacity = '0';
       s.style.visibility = 'hidden';
       s.style.pointerEvents = 'none';
       if (d < 0) {
-        // Coming up from below
-        s.style.transform = 'scale(0.35) translateY(120px) rotate(-5deg)';
+        s.style.transform = 'scale(0.72) translateY(64px) rotate(-2.5deg)';
       } else {
-        // Exited upwards
-        s.style.transform = 'scale(1.15) translateY(-90px) rotate(4deg)';
+        s.style.transform = 'scale(1.08) translateY(-56px) rotate(2deg)';
       }
     } else {
       s.style.visibility = 'visible';
@@ -19206,34 +19206,33 @@ function updateSlides() {
       s.style.pointerEvents = absD < 0.35 ? 'auto' : 'none';
 
       if (d <= 0) {
-        // Entering from below / Popping into center
+        // Entering from below / gliding smoothly into center
         const u = 1 + d; // 0 to 1
-        // Elastic pop curve
-        const popScale = 0.45 + Math.sin(u * Math.PI * 0.5) * 0.55;
-        const popBounce = Math.sin(u * Math.PI) * 0.08;
+        const popScale = 0.76 + Math.sin(u * Math.PI * 0.5) * 0.24;
+        const popBounce = Math.sin(u * Math.PI) * 0.025;
         const finalScale = popScale + popBounce;
-        const translateY = (1 - u) * 90;
-        const rotate = (1 - u) * -5;
-        const opacity = Math.min(1, u * 1.6);
+        const translateY = (1 - u) * 52;
+        const rotate = (1 - u) * -2;
+        const opacity = clamp((u - 0.18) * 1.65, 0, 1);
 
         s.style.transform = `scale(${finalScale.toFixed(3)}) translateY(${translateY.toFixed(1)}px) rotate(${rotate.toFixed(1)}deg)`;
         s.style.opacity = opacity.toFixed(3);
       } else {
-        // Exiting upwards
-        const exitScale = 1.0 + d * 0.15;
-        const exitY = -d * 85;
-        const exitRotate = d * 4;
-        const opacity = Math.max(0, 1 - d * 1.5);
+        // Exiting upwards cleanly without ghosting behind incoming slide
+        const exitScale = 1.0 + d * 0.06;
+        const exitY = -d * 50;
+        const exitRotate = d * 1.8;
+        const opacity = clamp(1 - d * 1.95, 0, 1);
 
         s.style.transform = `scale(${exitScale.toFixed(3)}) translateY(${exitY.toFixed(1)}px) rotate(${exitRotate.toFixed(1)}deg)`;
         s.style.opacity = opacity.toFixed(3);
       }
     }
     
-    // Platter internal micro-bounce
+    // Platter internal subtle float
     if (absD < 1.0 && pls[k]) {
-      const platterFloat = (d * -10).toFixed(1);
-      const platterScale = (1 + Math.sin((1 - absD) * Math.PI) * 0.04).toFixed(3);
+      const platterFloat = (d * -8).toFixed(1);
+      const platterScale = (1 + Math.sin((1 - absD) * Math.PI) * 0.025).toFixed(3);
       pls[k].style.transform = `translateY(${platterFloat}px) scale(${platterScale})`;
     }
   });
@@ -19450,10 +19449,10 @@ function mainLoop() {
   }
 
   const to = fastProg(geoCache.flavoursTop, geoCache.flavoursHeight);
-  const ts = fastProg(geoCache.psTop, geoCache.psHeight);
+  const ts = fastProg(geoCache.psTop, geoCache.psHeight, geoCache.psViewH);
 
   sm.o = to;
-  sm.s += (ts - sm.s) * 0.13;
+  sm.s += (ts - sm.s) * 0.14;
 
   if (nearFlavours && Math.abs(sm.o - lastRenderedO) > 0.0001) {
     lastRenderedO = sm.o;
@@ -20396,19 +20395,30 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   let currentChapIdx = -1;
   const frameImages = new Array(TOTAL_FRAMES);
   const frameLoaded = new Array(TOTAL_FRAMES).fill(false);
+  const frameLoading = new Array(TOTAL_FRAMES).fill(false);
+  const ffStick = document.getElementById('ffStick');
+  let lastCanvasW = 0;
+  let lastCanvasH = 0;
 
-  function getFrameSrc(idx) {
+  function getFrameSrc(idx, ext = 'webp') {
     const num = String(idx + 1).padStart(3, '0');
-    return `animations/ezgif-1cb0da9ff9b84334-png-split/ezgif-frame-${num}.png`;
+    return `animations/ezgif-1cb0da9ff9b84334-png-split/ezgif-frame-${num}.${ext}`;
   }
 
   function resizeCanvas() {
     const isMobile = window.innerWidth <= 900;
     const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     const w = Math.round(rect.width * dpr);
     const h = Math.round(rect.height * dpr);
+    // Avoid thrashing canvas on mobile URL-bar height shifts when width is unchanged
+    if (isMobile && w === lastCanvasW && Math.abs(h - lastCanvasH) < lastCanvasH * 0.12) {
+      return;
+    }
     if (canvas.width !== w || canvas.height !== h) {
+      lastCanvasW = w;
+      lastCanvasH = h;
       canvas.width = w;
       canvas.height = h;
       renderFrameAt(lastDrawnFrame >= 0 ? lastDrawnFrame : 0, true);
@@ -20434,31 +20444,31 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     ctx.drawImage(img, nx, ny, nw, nh);
   }
 
+  function getClosestLoadedFrameIdx(targetIdx) {
+    if (frameLoaded[targetIdx]) return targetIdx;
+    for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+      const prev = targetIdx - offset;
+      if (prev >= 0 && frameLoaded[prev]) return prev;
+      const next = targetIdx + offset;
+      if (next < TOTAL_FRAMES && frameLoaded[next]) return next;
+    }
+    return -1;
+  }
+
   let lastDrawnFrame = -1;
+  let lastRenderedBestIdx = -1;
   function renderFrameAt(frameIdx, force) {
     frameIdx = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIdx)));
     if (!force && frameIdx === lastDrawnFrame) return;
 
-    // Find best loaded frame: exact, then nearest anywhere
-    let bestImg = null;
-    if (frameLoaded[frameIdx] && frameImages[frameIdx]) {
-      bestImg = frameImages[frameIdx];
-    } else {
-      let minDiff = Infinity;
-      for (let i = 0; i < TOTAL_FRAMES; i++) {
-        if (frameLoaded[i] && frameImages[i]) {
-          const diff = Math.abs(i - frameIdx);
-          if (diff < minDiff) {
-            minDiff = diff;
-            bestImg = frameImages[i];
-          }
-        }
+    const bestIdx = getClosestLoadedFrameIdx(frameIdx);
+    if (bestIdx !== -1 && (force || bestIdx !== lastRenderedBestIdx)) {
+      const bestImg = frameImages[bestIdx];
+      if (bestImg && bestImg.complete && bestImg.naturalWidth) {
+        drawImageContain(bestImg);
+        lastRenderedBestIdx = bestIdx;
+        lastDrawnFrame = frameIdx;
       }
-    }
-
-    if (bestImg) {
-      drawImageContain(bestImg);
-      lastDrawnFrame = frameIdx;
     }
 
     // Update Story Card & Chapter
@@ -20497,25 +20507,81 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     if (scrollHint) scrollHint.style.opacity = frameIdx > 12 ? '0' : '1';
   }
 
-  // Preloading System
+  // Deduplicated WebP-first preloading system with concurrency cap & PNG fallback
+  const MAX_CONCURRENT = 6;
+  let inFlightCount = 0;
+  let priorityQueue = [];
+  const inPriority = new Uint8Array(TOTAL_FRAMES);
+
   function loadFrame(idx, callback) {
+    if (idx < 0 || idx >= TOTAL_FRAMES) {
+      if (callback) callback();
+      return;
+    }
     if (frameLoaded[idx]) {
       if (callback) callback();
       return;
     }
+    if (frameLoading[idx]) {
+      if (callback) callback();
+      return;
+    }
+    frameLoading[idx] = true;
+    inFlightCount++;
     const img = new Image();
+    img.decoding = 'async';
+    frameImages[idx] = img;
+    const finish = () => {
+      frameLoading[idx] = false;
+      inFlightCount = Math.max(0, inFlightCount - 1);
+      if (callback) callback();
+      pumpQueues();
+    };
     img.onload = () => {
-      frameImages[idx] = img;
       frameLoaded[idx] = true;
-      if (Math.abs(Math.round(currentFrame) - idx) <= 2) {
+      const targetRounded = Math.round(currentFrame);
+      if (idx === targetRounded || Math.abs(idx - targetRounded) < Math.abs(lastRenderedBestIdx - targetRounded)) {
         renderFrameAt(currentFrame, true);
       }
-      if (callback) callback();
+      finish();
     };
-    img.src = getFrameSrc(idx);
+    img.onerror = () => {
+      if (!img.src.endsWith('.png')) {
+        img.src = getFrameSrc(idx, 'png');
+      } else {
+        finish();
+      }
+    };
+    img.src = getFrameSrc(idx, 'webp');
   }
 
-  // Immediate Tier 0: Frame 0 only on startup; defer remaining anchor & sequence frames until near viewport
+  function prioritizeFramesAround(center) {
+    priorityQueue = [];
+    inPriority.fill(0);
+    const maxRadius = 14;
+    for (let off = 0; off <= maxRadius; off++) {
+      if (off === 0) {
+        if (!frameLoaded[center] && !frameLoading[center]) {
+          priorityQueue.push(center);
+          inPriority[center] = 1;
+        }
+      } else {
+        const next = center + off;
+        if (next < TOTAL_FRAMES && !frameLoaded[next] && !frameLoading[next] && !inPriority[next]) {
+          priorityQueue.push(next);
+          inPriority[next] = 1;
+        }
+        const prev = center - off;
+        if (prev >= 0 && !frameLoaded[prev] && !frameLoading[prev] && !inPriority[prev]) {
+          priorityQueue.push(prev);
+          inPriority[prev] = 1;
+        }
+      }
+    }
+    pumpQueues();
+  }
+
+  // Immediate Tier 0: Frame 0 on startup; defer remaining frames until near viewport
   loadFrame(0, () => {
     resizeCanvas();
     renderFrameAt(0, true);
@@ -20525,30 +20591,40 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   let queue = [];
   const ANCHOR_FRAMES = [25, 55, 75, 105, 130, 160, 185, 210, 235, 260, 285, 299];
   ANCHOR_FRAMES.forEach(idx => queue.push(idx));
-  for (let i = 0; i < TOTAL_FRAMES; i += 4) if (!queue.includes(i)) queue.push(i);
-  for (let i = 0; i < TOTAL_FRAMES; i += 2) if (!queue.includes(i)) queue.push(i);
+  for (let i = 0; i < TOTAL_FRAMES; i += 6) if (!queue.includes(i)) queue.push(i);
+  for (let i = 0; i < TOTAL_FRAMES; i += 3) if (!queue.includes(i)) queue.push(i);
   for (let i = 0; i < TOTAL_FRAMES; i++) if (!queue.includes(i)) queue.push(i);
 
   let qIdx = 0;
   let preloadStarted = false;
-  function processQueue() {
-    if (qIdx >= queue.length) return;
-    const batch = queue.slice(qIdx, qIdx + 4);
-    qIdx += 4;
-    let loadedInBatch = 0;
-    batch.forEach(idx => {
-      loadFrame(idx, () => {
-        loadedInBatch++;
-        if (loadedInBatch === batch.length) {
-          setTimeout(processQueue, 40);
+  function pumpQueues() {
+    while (inFlightCount < MAX_CONCURRENT) {
+      let nextIdx = -1;
+      while (priorityQueue.length) {
+        const cand = priorityQueue.shift();
+        inPriority[cand] = 0;
+        if (!frameLoaded[cand] && !frameLoading[cand]) {
+          nextIdx = cand;
+          break;
         }
-      });
-    });
+      }
+      if (nextIdx === -1 && preloadStarted) {
+        while (qIdx < queue.length) {
+          const cand = queue[qIdx++];
+          if (!frameLoaded[cand] && !frameLoading[cand]) {
+            nextIdx = cand;
+            break;
+          }
+        }
+      }
+      if (nextIdx === -1) break;
+      loadFrame(nextIdx);
+    }
   }
   function startFoodPreload() {
     if (preloadStarted) return;
     preloadStarted = true;
-    processQueue();
+    pumpQueues();
   }
   if (typeof IntersectionObserver !== 'undefined') {
     const obs = new IntersectionObserver((entries) => {
@@ -20556,7 +20632,7 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
         startFoodPreload();
         obs.disconnect();
       }
-    }, { rootMargin: '1200px 0px' });
+    }, { rootMargin: '1800px 0px' });
     obs.observe(section);
   } else {
     setTimeout(startFoodPreload, 400);
@@ -20571,19 +20647,15 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     const rect = section.getBoundingClientRect();
     if (rect.bottom < -window.innerHeight || rect.top > window.innerHeight * 2) return;
     startFoodPreload();
-    const span = Math.max(1, section.offsetHeight - window.innerHeight);
+    const viewH = (ffStick && ffStick.offsetHeight) ? ffStick.offsetHeight : window.innerHeight;
+    const span = Math.max(1, section.offsetHeight - viewH);
     const scrollWithin = -rect.top;
     const prog = Math.min(1, Math.max(0, scrollWithin / span));
     targetFrame = prog * (TOTAL_FRAMES - 1);
 
-    // Priority load nearby frames
-    const center = Math.round(targetFrame);
-    for (let off = -6; off <= 6; off++) {
-      const f = center + off;
-      if (f >= 0 && f < TOTAL_FRAMES && !frameLoaded[f]) {
-        loadFrame(f);
-      }
-    }
+    // Outward priority load around current scrub position (deduplicated)
+    prioritizeFramesAround(Math.round(targetFrame));
+
     if (!animRunning) {
       animRunning = true;
       requestAnimationFrame(animLoop);
@@ -20594,8 +20666,15 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 
   function animLoop() {
     const diff = targetFrame - currentFrame;
-    if (Math.abs(diff) > 0.04) {
-      currentFrame += diff * 0.20;
+    if (Math.abs(diff) > 0.05) {
+      const isMobile = window.innerWidth <= 900;
+      const easeFactor = isMobile ? 0.16 : 0.20;
+      let step = diff * easeFactor;
+      const maxStep = 12; // Prevent jarring multi-chapter jumps after a fast flick
+      if (Math.abs(step) > maxStep) {
+        step = Math.sign(step) * maxStep;
+      }
+      currentFrame += step;
       renderFrameAt(currentFrame, false);
       requestAnimationFrame(animLoop);
     } else {
@@ -20610,12 +20689,10 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const targetFrameNum = parseInt(btn.getAttribute('data-frame'), 10) || 0;
-      for (let off = -5; off <= 5; off++) {
-        const f = targetFrameNum + off;
-        if (f >= 0 && f < TOTAL_FRAMES) loadFrame(f);
-      }
+      prioritizeFramesAround(targetFrameNum);
       const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-      const span = Math.max(1, section.offsetHeight - window.innerHeight);
+      const viewH = (ffStick && ffStick.offsetHeight) ? ffStick.offsetHeight : window.innerHeight;
+      const span = Math.max(1, section.offsetHeight - viewH);
       const targetScroll = sectionTop + (targetFrameNum / (TOTAL_FRAMES - 1)) * span;
       if (window.lenis) {
         window.lenis.scrollTo(targetScroll, { duration: 1.2 });
