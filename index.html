@@ -2762,40 +2762,50 @@ html {
   font-weight: 800;
 }
 /* ==========================================================================
-   COMPACT LOVE CAFE POPCORN-BOX MINI SCROLL CAPSULE (RIGHT EDGE)
+   LOVE CAFE POPCORN-BOX SCROLL CAPSULE (AUTO-HIDE ON IDLE, SHOW ON SCROLL)
    ========================================================================== */
 .page-scrollbar {
   position: fixed;
-  right: 10px;
+  right: 8px;
   top: 50%;
-  transform: translateY(-50%);
-  height: 124px;
-  width: 24px;
+  transform: translate(8px, -50%);
+  height: 260px;
+  max-height: 46vh;
+  width: 28px;
   z-index: 9998;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 0;
+  padding: 12px 0;
   box-sizing: border-box;
   border-radius: 999px;
-  background: rgba(255, 250, 252, 0.72);
-  border: 1.5px solid rgba(230, 25, 90, 0.18);
+  background: rgba(255, 250, 252, 0.82);
+  border: 1.5px solid rgba(230, 25, 90, 0.22);
   box-shadow:
-    0 8px 22px rgba(230, 25, 90, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  pointer-events: auto;
+    0 10px 26px rgba(230, 25, 90, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  opacity: 0;
+  pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.page-scrollbar.visible,
+.page-scrollbar.dragging,
+.page-scrollbar:hover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%);
 }
 
 .page-scrollbar:hover,
 .page-scrollbar.dragging {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(230, 25, 90, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(230, 25, 90, 0.38);
   box-shadow:
-    0 10px 26px rgba(230, 25, 90, 0.22),
+    0 12px 28px rgba(230, 25, 90, 0.24),
     inset 0 1px 0 #fff;
 }
 
@@ -2807,9 +2817,9 @@ body.locked .page-scrollbar,
 
 .scrollbar-track {
   position: relative;
-  width: 4px;
+  width: 5px;
   height: 100%;
-  background: rgba(244, 138, 163, 0.32);
+  background: rgba(244, 138, 163, 0.34);
   border-radius: 999px;
   cursor: pointer;
   overflow: visible;
@@ -2831,8 +2841,8 @@ body.locked .page-scrollbar,
   top: 0;
   left: 50%;
   transform: translate(-50%, 0);
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   background: transparent;
   border: none;
   cursor: grab;
@@ -2841,13 +2851,13 @@ body.locked .page-scrollbar,
   align-items: center;
   justify-content: center;
   will-change: transform;
-  filter: drop-shadow(0 3px 6px rgba(216, 27, 96, 0.28));
+  filter: drop-shadow(0 3px 7px rgba(216, 27, 96, 0.3));
   transition: filter 0.2s ease;
 }
 
 .scrollbar-thumb-box {
-  width: 22px;
-  height: 24px;
+  width: 28px;
+  height: 30px;
   display: block;
   pointer-events: none;
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -2855,7 +2865,7 @@ body.locked .page-scrollbar,
 
 .page-scrollbar:hover .scrollbar-thumb-box,
 .page-scrollbar.dragging .scrollbar-thumb-box {
-  transform: scale(1.16) rotate(-4deg);
+  transform: scale(1.14) rotate(-4deg);
 }
 
 .scrollbar-thumb:active,
@@ -2873,9 +2883,9 @@ body.locked .page-scrollbar,
   color: #c81450;
   font-family: var(--disp, 'Outfit', sans-serif);
   font-weight: 700;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.03em;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1.5px solid rgba(230, 25, 90, 0.25);
   box-shadow: 0 6px 16px rgba(230, 25, 90, 0.18);
@@ -2896,21 +2906,21 @@ body.locked .page-scrollbar,
 @media (max-width: 768px) {
   .page-scrollbar {
     right: 6px;
-    height: 92px;
-    width: 19px;
-    padding: 8px 0;
-    background: rgba(255, 250, 252, 0.66);
+    height: 220px;
+    max-height: 40vh;
+    width: 24px;
+    padding: 10px 0;
   }
   .scrollbar-track {
-    width: 3.5px;
+    width: 4.5px;
   }
   .scrollbar-thumb {
-    width: 20px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
   }
   .scrollbar-thumb-box {
-    width: 19px;
-    height: 21px;
+    width: 24px;
+    height: 26px;
   }
 }
 
@@ -3222,6 +3232,8 @@ html {
   max-width: 100vw !important;
   width: 100% !important;
   -webkit-text-size-adjust: 100%;
+  background-color: #fbd1d8 !important;
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -3231,6 +3243,8 @@ body {
   max-width: 100vw !important;
   width: 100% !important;
   position: relative !important;
+  background-color: #fff0f5 !important;
+  overscroll-behavior-y: none;
 }
 
 @supports not (overflow-x: clip) {
@@ -15004,10 +15018,21 @@ body {
   .bgtxt {
     display: none !important;
   }
-  /* Promote sticky viewports to own compositor layer */
+  /* Promote sticky viewports to own compositor layer WITHOUT paint clipping that flashes white on fast flicks */
   .stick, .ff-stick, .ps-stick {
-    contain: layout style paint;
-    transform: translateZ(0);
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  #scene, .stick {
+    background-color: #f7c7cf !important;
+  }
+  .food-frames-showcase, .ff-stick {
+    background-color: #fcdfe4 !important;
+  }
+  .ps, .ps-stick {
+    background-color: #fff0f5 !important;
   }
   /* Disable expensive backdrop-filter blur over 60fps animating canvases & scrolling sections on mobile GPUs */
   .nav,
@@ -20985,6 +21010,17 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   let sectionTops = [];
   let lastTooltipText = '';
   let syncQueued = false;
+  let hideTimer = null;
+
+  function showScrollbarTemporarily() {
+    sb.classList.add('visible');
+    if (hideTimer) clearTimeout(hideTimer);
+    if (!isDragging) {
+      hideTimer = setTimeout(() => {
+        if (!isDragging) sb.classList.remove('visible');
+      }, 1100);
+    }
+  }
 
   const sections = [
     { id: 'scene', name: '3D Box' },
@@ -21021,8 +21057,8 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     maxScroll = Math.max(1, docHeight - winHeight);
     trackHeight = track.clientHeight;
     
-    // Match compact mini popcorn-box thumb dimensions
-    thumbHeight = window.innerWidth <= 768 ? 22 : 24;
+    // Comfortable mobile/desktop popcorn-box thumb size
+    thumbHeight = window.innerWidth <= 768 ? 26 : 30;
     thumb.style.height = thumbHeight + 'px';
     maxThumbTop = Math.max(1, trackHeight - thumbHeight);
 
@@ -21057,6 +21093,7 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
   }
 
   function scheduleSync() {
+    showScrollbarTemporarily();
     if (syncQueued) return;
     syncQueued = true;
     requestAnimationFrame(syncThumbPosition);
@@ -21064,11 +21101,11 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 
   window.addEventListener('resize', () => {
     updateDimensions();
-    scheduleSync();
+    syncThumbPosition();
   }, { passive: true });
   window.addEventListener('load', () => {
     updateDimensions();
-    scheduleSync();
+    syncThumbPosition();
   }, { passive: true });
 
   window.addEventListener('scroll', scheduleSync, { passive: true });
@@ -21080,7 +21117,8 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
 
   function onPointerDown(e) {
     isDragging = true;
-    sb.classList.add('dragging');
+    if (hideTimer) clearTimeout(hideTimer);
+    sb.classList.add('dragging', 'visible');
     document.body.style.userSelect = 'none';
     document.body.style.webkitUserSelect = 'none';
 
@@ -21123,6 +21161,7 @@ document.querySelectorAll('.rev-filter-pill').forEach(pill => {
     if (!isDragging) return;
     isDragging = false;
     sb.classList.remove('dragging');
+    showScrollbarTemporarily();
     document.body.style.userSelect = '';
     document.body.style.webkitUserSelect = '';
 
